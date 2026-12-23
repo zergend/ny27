@@ -1,5 +1,5 @@
 /* Service Worker: оболочка, библиотеки, шрифты и офлайн-пакет тайлов OSM. */
-const V = 'mw-9';
+const V = 'mw-10';
 const APP = V + '-app', TILE = V + '-tiles', META = V + '-meta';
 const SHELL = ['./', './index.html'];
 const CDN = [
