@@ -42,7 +42,7 @@
 html{scroll-behavior:smooth;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%}
 html.locked{overflow:hidden}
 body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.62;overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom;-webkit-font-smoothing:antialiased}
-body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden;touch-action:none}
+body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 ::selection{background:var(--ruby);color:#fff}
 *{scrollbar-width:thin;scrollbar-color:#c22736 #0a1126}
 ::-webkit-scrollbar{width:12px;height:10px}::-webkit-scrollbar-track{background:#0a1126;border-radius:8px}
@@ -1601,15 +1601,31 @@ if(typeof DeviceOrientationEvent==="undefined"){toast("Браузер не от�
 var go=function(){if(!C.lis){window.addEventListener("deviceorientationabsolute",orient,true);window.addEventListener("deviceorientation",orient,true);C.lis=true}C.on=true;["mbCmp","tCmp"].forEach(function(i){pr(i,true);var e=$(i);if(e)e.classList.add("con")});paintHead();if(sheet==="set")renderSet();toast("Компас включён: стрелка у точки и роза ветров");setTimeout(function(){if(C.on&&C.h==null)toast("Датчики молчат. Поверните телефон «восьмёркой» или проверьте разрешение")},4e3)};
 if(typeof DeviceOrientationEvent.requestPermission==="function")DeviceOrientationEvent.requestPermission().then(function(r){if(r==="granted")go();else toast("Доступ к датчикам запрещён")}).catch(function(){toast("Компас недоступен в этом браузере")});else go()}
 function anyOpen(){return mapOn||menuOn||!!sheet}
-function lock(){var on=anyOpen(),de=D.documentElement;
-if(on&&!D.body.classList.contains("locked")){lockY=window.scrollY||window.pageYOffset||0;D.body.style.top=(-lockY)+"px";D.body.classList.add("locked");de.classList.add("locked")}
-else if(!on&&D.body.classList.contains("locked")){D.body.classList.remove("locked");de.classList.remove("locked");D.body.style.top="";
+/* Блокировка прокрутки фона под модальным окном. Вместо прежнего
+   body{touch-action:none} (который в iOS-веб-приложениях «залипал» после
+   сворачивания и мешал скроллу по тексту) используем точечный перехват
+   только на время открытого окна, не трогая свойство touch-action. */
+function blockTouch(e){
+ if(!D.body.classList.contains("locked"))return;
+ var t=e.target;
+ if(t&&t.closest&&(t.closest(".leaflet-container")||t.closest(".sheetbody")||t.closest(".menu")||t.closest(".ilist")||t.closest("#schema")))return;
+ if(e.cancelable)e.preventDefault();
+}
+function lock(){var on=anyOpen(),de=D.documentElement,b=D.body;
+if(on&&!b.classList.contains("locked")){lockY=window.scrollY||window.pageYOffset||0;b.style.top=(-lockY)+"px";b.classList.add("locked");de.classList.add("locked")}
+else if(!on&&b.classList.contains("locked")){
+ b.classList.remove("locked");de.classList.remove("locked");b.style.top="";
  var sb=de.style.scrollBehavior;de.style.scrollBehavior="auto";
+ void b.offsetHeight;
  try{window.scrollTo({top:lockY,left:0,behavior:"auto"})}catch(e){window.scrollTo(0,lockY)}
- requestAnimationFrame(function(){de.style.scrollBehavior=sb||""});
+ requestAnimationFrame(function(){de.style.scrollBehavior=sb||"";void b.offsetHeight});
 }
 $("scrim").classList.toggle("on",menuOn);$("mscrim").classList.toggle("on",mapOn&&!sheet);$("sscrim").classList.toggle("on",!!sheet);
-var b=$("burger");if(b)b.setAttribute("aria-expanded",String(menuOn));tx("bbMapTx",mapOn?"Свернуть":"Карта");kick()}
+var g=$("burger");if(g)g.setAttribute("aria-expanded",String(menuOn));tx("bbMapTx",mapOn?"Свернуть":"Карта");kick()}
+/* Примиряет состояние блокировки с реальностью после возврата из фона:
+   если приложение свернули и развернули, классы блокировки не должны
+   остаться «висеть» на документе. */
+function syncLock(){try{var on=anyOpen(),locked=D.body.classList.contains("locked");if(on!==locked)lock()}catch(e){}}
 function topEl(){return sheet?sh:menuOn?menu:mapOn?mcol:null}
 function closeTop(){if(sheet){closeSheet();return}if(menuOn){menuOn=false;menu.classList.remove("on");lock();restoreFocus();return}if(mapOn)closeMap()}
 function remember(){focusBack=D.activeElement}
@@ -1625,7 +1641,7 @@ ensureMap(function(){setTimeout(function(){if(map){map.invalidateSize();if(!S.fi
 function closeMap(){if(!mapOn)return;if(tour.on){pause();toast("Прогулка на паузе — карта свёрнута")}exitFs();mapOn=false;mcol.classList.remove("on");mcol.classList.remove("compact");mcol.removeAttribute("role");mcol.removeAttribute("aria-modal");lock();restoreFocus();measure()}
 function openMenu(){remember();if(sheet)closeSheet(true);menuOn=true;menu.classList.add("on");lock();focusIn($("mx"))}
 function openSheet(m,id){remember();menuOn=false;menu.classList.remove("on");sheet=m;if(m==="toc")renderToc();else if(m==="set")renderSet();else if(m==="search")renderSearch();else if(m==="track")renderTrack();else renderDetail(id);
-sh.classList.add("on");lock();var bd=$("shBody");if(bd)bd.scrollTop=0;if(m==="search")setTimeout(function(){var i=$("srIn");if(i)try{i.focus({preventScroll:true})}catch(e){i.focus()}},340);else focusIn($("shX"));if(m==="track")tickK()}
+sh.classList.add("on");lock();var bd=$("shBody");if(bd)bd.scrollTop=0;if(m==="search")setTimeout(function(){focusIn($("srIn"))},340);else focusIn($("shX"));if(m==="track")tickK()}
 function closeSheet(keep){if(!sheet)return;sheet=null;sh.classList.remove("on");sh.style.transform="";lock();if(!keep)restoreFocus()}
 function fsEl(){return D.fullscreenElement||D.webkitFullscreenElement||null}
 function exitFs(){try{if(fsEl()){var e=D.exitFullscreen||D.webkitExitFullscreen;if(e){var q=e.call(D);if(q&&q.catch)q.catch(function(){})}}}catch(x){}}
@@ -1771,6 +1787,7 @@ function dblTapWatch(){
  stg.addEventListener("dblclick",function(e){if(e.target&&e.target.closest&&e.target.closest("button,.lgd,.badge,.rose"))return;e.preventDefault();fitAll()},true);
 }
 function wire(){
+D.addEventListener("touchmove",blockTouch,{passive:false});
 D.addEventListener("click",function(e){
  var t=e.target;
  var rb=t.closest?t.closest("[data-route]"):null;
@@ -1884,12 +1901,14 @@ on("diagX","click",function(){var d=$("diag");if(d)d.classList.remove("on")});
 window.addEventListener("online",function(){netUI();if(src!=="osm")route(false);if(dead)retry()});
 window.addEventListener("offline",netUI);
 D.addEventListener("visibilitychange",function(){if(D.hidden){if(raf!==null){cancelAnimationFrame(raf);raf=null}cdStop();stopTickK();if(gw!==null&&navigator.geolocation){try{navigator.geolocation.clearWatch(gw)}catch(e){}gw=null}}
-else{if(heroVis)cdStart();if(K.rec)tickK();if(S.geo&&gw===null&&navigator.geolocation&&secure()){try{gw=navigator.geolocation.watchPosition(geoOK,geoErr,{enableHighAccuracy:true,maximumAge:4e3,timeout:2e4})}catch(e){}}sizeSnow();kick()}});
+else{syncLock();if(heroVis)cdStart();if(K.rec)tickK();if(S.geo&&gw===null&&navigator.geolocation&&secure()){try{gw=navigator.geolocation.watchPosition(geoOK,geoErr,{enableHighAccuracy:true,maximumAge:4e3,timeout:2e4})}catch(e){}}sizeSnow();kick()}});
+window.addEventListener("pageshow",function(){syncLock()});
+window.addEventListener("focus",function(){syncLock()});
 window.addEventListener("pagehide",function(){saveK();cdStop();stopTickK()});
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){sizeSnow();measure();if(map)map.invalidateSize();if(S.mode==="schema"){dirty=true;renderSch()}updScale();kick()},220)});
 window.addEventListener("scroll",function(){markScroll();if(D.body.classList.contains("locked")||stick)return;stick=true;requestAnimationFrame(function(){stick=false;var y=window.scrollY||0,w=Math.round(cl(y/docH,0,1)*1000)/10;if(Math.abs(w-lastW)>=0.2){lastW=w;if(prog)prog.style.width=w+"%"}})},{passive:true});
 if(mqM.addEventListener)mqM.addEventListener("change",modeChange);else if(mqM.addListener)mqM.addListener(modeChange)}
-function modeChange(){if(sheet)closeSheet(true);menuOn=false;menu.classList.remove("on");if(!mob()&&mapOn){mapOn=false;mcol.classList.remove("on")}exitFs();lock();if(map)setTimeout(function(){map.invalidateSize();updScale()},140);dirty=true;renderSchSoon();setLgd(mob()?false:S.lgd);measure()}
+function modeChange(){if(sheet)closeSheet(true);menuOn=false;menu.classList.remove("on");if(!mob()&&mapOn){mapOn=false;mcol.classList.remove("on")}exitFs();syncLock();if(map)setTimeout(function(){map.invalidateSize();updScale()},140);dirty=true;renderSchSoon();setLgd(mob()?false:S.lgd);measure()}
 (function(){var s=$("garland");if(!s)return;var cols=["#ff4d5e","#ffc247","#59c2ff","#3ddc97","#ff8a3d"],out='<path d="',bx=[],x;
 for(x=0;x<1440;x+=120){out+="M"+x+",18 Q"+(x+60)+",64 "+(x+120)+",18 ";bx.push(x+60)}
 out+='" stroke="#2a3a6e" stroke-width="2" fill="none"/>';
