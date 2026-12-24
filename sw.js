@@ -1,7 +1,7 @@
-/* Service Worker: оболочка, библиотеки, шрифты и офлайн-пакет тайлов OSM. */
-const V = 'mw-18';
+/* Service Worker: оболочка, манифест, библиотеки, шрифты и офлайн-пакет тайлов OSM. */
+const V = 'mw-19';
 const APP = V + '-app', TILE = V + '-tiles', META = V + '-meta';
-const SHELL = ['./', './index.html'];
+const SHELL = ['./', './index.html', './manifest.webmanifest'];
 const CDN = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
