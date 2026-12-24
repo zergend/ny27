@@ -1,0 +1,30 @@
+{
+  "name": "Новогодняя Москва пешком · 2–3 января 2027",
+  "short_name": "Москва · НГ",
+  "description": "Путевой лист зимней прогулки по центру Москвы: три варианта маршрута, расписание с округлением вверх до 10 минут, карта и схема, поиск, GPS, компас, трек, 16 мест еды, туалеты по пути, офлайн-пакет и лист A4.",
+  "lang": "ru",
+  "dir": "ltr",
+  "id": "moscow-newyear-walk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#060b1c",
+  "theme_color": "#0b1330",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b1330'/%3E%3Cpath%20fill='%23ff4d5e'%20d='M16%204l3.2%208.4L28%2013l-6.6%205.6L23.6%2027%2016%2022l-7.6%205%202.2-8.4L4%2013l8.8-.6z'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.4'%20fill='%23ffc247'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%230b1330'/%3E%3Cg%20transform='translate(16,16)scale(.68)translate(-16,-16)'%3E%3Cpath%20fill='%23ff4d5e'%20d='M16%204l3.2%208.4L28%2013l-6.6%205.6L23.6%2027%2016%2022l-7.6%205%202.2-8.4L4%2013l8.8-.6z'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.4'%20fill='%23ffc247'/%3E%3C/g%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
