@@ -1,5 +1,5 @@
-/* Service Worker: оболочка, манифест, библиотеки, шрифты и офлайн-пакет тайлов OSM. */
-const V = 'mw-20';
+/* Service Worker: оболочка, манифест, библиотеки, шрифты и офлайн-пакет тайлов. */
+const V = 'mw-21';
 const APP = V + '-app', TILE = V + '-tiles', META = V + '-meta';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 const CDN = [
@@ -7,7 +7,11 @@ const CDN = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
   'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
 ];
-const TILES = ['tile.openstreetmap.org','a.tile.openstreetmap.org','b.tile.openstreetmap.org','c.tile.openstreetmap.org','tile.openstreetmap.de','server.arcgisonline.com','services.arcgisonline.com'];
+const TILES = [
+  'tile.openstreetmap.org','a.tile.openstreetmap.org','b.tile.openstreetmap.org','c.tile.openstreetmap.org',
+  'tile.openstreetmap.de','server.arcgisonline.com','services.arcgisonline.com',
+  'core-renderer-tiles.maps.yandex.net','vec01.maps.yandex.net','vec02.maps.yandex.net','vec03.maps.yandex.net','vec04.maps.yandex.net'
+];
 const FONTS = ['fonts.googleapis.com','fonts.gstatic.com'];
 const CDNS = ['unpkg.com','cdn.jsdelivr.net'];
 
