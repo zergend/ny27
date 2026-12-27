@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Москва · НГ">
 <meta name="application-name" content="Москва · НГ">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="description" content="Новогодняя Москва пешком 2–3 января 2027: четыре варианта маршрута — Максимальный, Оптимальный, Экспресс 4–5 часов и Альтернативный без Арбата. Декорации и витрины центра, Рождественская почта Деду Морозу, мандариновые весы, карта и схема, GPS, компас, трек, 16 мест еды, туалеты, офлайн-пакет, лист A4.">
+<meta name="description" content="Новогодняя Москва пешком 2–3 января 2027: четыре варианта маршрута — Максимальный, Оптимальный, Экспресс 4–5 часов и Альтернативный без Арбата. Декорации и витрины центра, Рождественская почта Деду Морозу, мандариновые весы, карты OSM и Яндекс, схема, GPS, компас, трек, 16 мест еды, туалеты, офлайн-пакет, печать путевых листов.">
 <title>Новогодняя Москва пешком · 2–3 января 2027 · четыре варианта маршрута</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1330'/%3E%3Cpath fill='%23ff4d5e' d='M16 4l3.2 8.4L28 13l-6.6 5.6L23.6 27 16 22l-7.6 5 2.2-8.4L4 13l8.8-.6z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -274,14 +274,17 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(58%
 .mbar{display:flex;align-items:center;gap:6px;padding:7px 11px;background:linear-gradient(180deg,var(--sf2),var(--sf));border-bottom:1px solid var(--ln);flex:none;position:relative;z-index:5;flex-wrap:nowrap}
 .mbar .seg button{padding:6px 11px;font-size:.73rem}
 .mbar .grow{flex:1;min-width:0}
+.vsel{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
+.vsel .vh{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fa)}
+select{color-scheme:dark;font-family:var(--fb);font-size:.75rem;font-weight:700;color:var(--ink);background:rgba(6,11,28,.75);border:1px solid var(--ln2);border-radius:999px;padding:6px 11px;max-width:100%}
+select:hover{border-color:var(--gold)}
+.vsel select{font-size:.74rem;padding:6px 10px;border-color:rgba(89,194,255,.4);color:#dff0ff}
 .rstat{position:relative;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(6,11,28,.55);border-bottom:1px solid var(--ln);font-size:.7rem;color:var(--mu);flex:none}
 .rstat i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
 .rstat.osm i{background:var(--fir)}
 #srcText{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .mini{flex:none;border:1px solid var(--ln2);background:rgba(6,11,28,.6);color:var(--ice);border-radius:999px;padding:4px 10px;font-size:.67rem;font-weight:800}
 .mini[disabled]{opacity:.5}
-select{color-scheme:dark;font-family:var(--fb);font-size:.75rem;font-weight:700;color:var(--ink);background:rgba(6,11,28,.75);border:1px solid var(--ln2);border-radius:999px;padding:6px 11px;max-width:100%}
-select:hover{border-color:var(--gold)}
 .fchip{font-size:.73rem;color:var(--mu);background:rgba(6,11,28,.6);border:1px solid var(--ln2);border-radius:999px;padding:5px 11px}
 .fchip b{font-family:var(--fm);color:var(--gold)}
 .sw{display:inline-flex;align-items:center;gap:7px;background:transparent;border:none;color:var(--mu);font-size:.77rem;font-weight:700;padding:4px 2px}
@@ -653,6 +656,17 @@ ul.pls b{font-weight:700}
 .psv{width:100%;height:auto;margin:1mm 0 1.4mm;border:.6pt solid #999}
 .pf2{margin-top:2.2mm;border-top:.8pt solid #000;padding-top:1.2mm;font-size:6.1pt;color:#333;display:flex;gap:4mm}
 .pf2 span{flex:1}
+.gds{border:.7pt solid #999;padding:2mm 2.4mm;margin-bottom:2.2mm;break-inside:avoid;page-break-inside:avoid}
+.gdh2{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:.4pt solid #bbb;padding-bottom:.8mm}
+.gdn{font-family:Prata,Georgia,serif;font-size:10pt;font-weight:700}
+.gdt{font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#333;white-space:nowrap}
+.gdb{font-size:7.7pt;line-height:1.34;margin-top:1.2mm}
+.gdl{list-style:none;margin-top:1.2mm;font-size:7.3pt;line-height:1.3}
+.gdl li{position:relative;padding-left:3.4mm;margin-bottom:.5mm}
+.gdl li::before{content:"✦";position:absolute;left:0}
+.gdtip{border-left:1.4pt solid #666;padding-left:1.8mm;margin-top:1.2mm;font-size:7.2pt;line-height:1.3;color:#222}
+.gdf,.gdleg{font-size:6.9pt;color:#333;margin-top:1mm;line-height:1.3}
+.gdsum{border:.7pt solid #999;padding:1.6mm 2mm;font-size:7.2pt;line-height:1.35;margin-bottom:2.4mm}
 }
 @media(max-width:1400px){.ntime,.net{display:none}}
 @media(max-width:1279px){.tcol{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
@@ -706,6 +720,8 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 .mbar{gap:5px;padding:7px max(9px,var(--sar)) 7px max(9px,var(--sal))}
 .mbar .seg.t{display:none}
 .mbar .ib{width:36px;height:36px;font-size:.88rem}
+.vsel .vh{display:none}
+.vsel select{font-size:.72rem;padding:6px 8px;max-width:136px}
 .rstat{display:none}
 .mhead h3{display:none}.hud{justify-content:flex-start}
 #hudStop{max-width:none;flex:1;font-size:.78rem}#hudDist{font-size:.73rem}.hbar{width:36px}
@@ -741,7 +757,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 .mnote{font-size:.78rem}.mroutes p{font-size:.77rem}.fnote{font-size:.84rem}
 .otext{font-size:.76rem}.ostat{font-size:.81rem}
 }
-@media(max-width:400px){.st{min-width:calc(50% - 6px)}.brand b{display:none}.mclose span{display:none}.mclose{padding:0 13px}.dstep{min-width:100%}.qb .qt{display:none}.mbar .seg button{padding:6px 7px;font-size:.7rem}.mbar .ib{width:33px;height:33px;font-size:.82rem}.bb{font-size:.62rem}.snowbtn,.reloadbtn{width:36px;height:36px}.burger{width:40px;padding:0 9px}.tools button{width:36px;height:36px}.bud table{font-size:.82rem}.bud td{padding:7px 4px}.roseDial{width:58px;height:58px}.roseDial svg{width:50px;height:50px}.seg.r button{padding:6px 8px;font-size:.7rem}}
+@media(max-width:400px){.st{min-width:calc(50% - 6px)}.brand b{display:none}.mclose span{display:none}.mclose{padding:0 13px}.dstep{min-width:100%}.qb .qt{display:none}.mbar .ib{width:33px;height:33px;font-size:.82rem}.vsel select{max-width:120px;font-size:.7rem}.bb{font-size:.62rem}.snowbtn,.reloadbtn{width:36px;height:36px}.burger{width:40px;padding:0 9px}.tools button{width:36px;height:36px}.bud table{font-size:.82rem}.bud td{padding:7px 4px}.roseDial{width:58px;height:58px}.roseDial svg{width:50px;height:50px}.seg.r button{padding:6px 8px;font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -755,9 +771,9 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <div class="qd rd" id="rd" data-r="tri"><button class="qb" id="rb" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Вариант маршрута: Оптимальный"><span id="rIco">🎭</span><span class="qt" id="rTx">Оптимальный</span><span aria-hidden="true">▾</span></button>
 <ul class="ql" id="rl" role="listbox" aria-label="Вариант маршрута">
 <li role="option" tabindex="-1" data-v="full" aria-selected="false"><b>🧭 Максимальный</b><small>Сухаревская → Склифосовского → все площади центра</small></li>
-<li role="option" tabindex="-1" data-v="tri" aria-selected="true"><b>🎭 Оптимальный</b><small>Старт от Триумфальной: точки 1 и 2 убраны, дальше без изменений</small></li>
+<li role="option" tabindex="-1" data-v="tri" aria-selected="true"><b>🎭 Оптимальный</b><small>Старт от Триумфальной площади, дальше все площади центра</small></li>
 <li role="option" tabindex="-1" data-v="short" aria-selected="false"><b>⚡ Экспресс · 4–5 часов</b><small>Старт от Тверской площади, без переездов; Арбат — меньше половины</small></li>
-<li role="option" tabindex="-1" data-v="alt" aria-selected="false"><b>🎄 Альтернативный · ≈4 часа</b><small>Витрины и декорации: Камергерский, Кузнецкий, Никольская. Без Арбата, финиш на 7-й линии</small></li>
+<li role="option" tabindex="-1" data-v="alt" aria-selected="false"><b>🎄 Альтернативный · ≈4 часа</b><small>Витрины и декорации: Камергерский, Кузнецкий, Никольская. Без Арбата</small></li>
 </ul></div>
 <button class="snowbtn is-on" id="snowBtn" type="button" aria-pressed="true" aria-label="Снег включён" title="Снег: включён">
 <svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4v19.2M3.7 7.2l16.6 9.6M20.3 7.2L3.7 16.8"/><path d="M12 6.1L9.7 3.9M12 6.1l2.3-2.2M12 17.9l-2.3 2.2M12 17.9l2.3 2.2"/><path d="M6.6 8.9l-3-.7M6.6 8.9l-.7-3M17.4 15.1l3 .7M17.4 15.1l.7 3"/><path d="M17.4 8.9l3-.7M17.4 8.9l.7-3M6.6 15.1l-3 .7M6.6 15.1l-.7 3"/></svg>
@@ -805,7 +821,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <div>
 <span class="kick rise" style="--d:.05s">Путевой лист · 2–3 января 2027 · суббота и воскресенье</span>
 <h1 class="rise" style="--d:.15s">Новогодняя Москва<span>пешком, за полдня</span></h1>
-<p class="lede rise" style="--d:.28s">Приезжаете из <b>Рязани</b> на машине, оставляете её на <b>перехватывающей парковке у «Котельников»</b> и добираетесь метро до начала прогулки. Четыре варианта: <b>Оптимальный</b> (по умолчанию), Максимальный, Экспресс на 4–5 часов и новый <b>Альтернативный</b> — вечерние витрины и декорации без Арбата, короче Экспресса. Световые тоннели <b>Никольской</b>, <b>Камергерский</b>, сияющая <b>Красная площадь</b>, <b>парящий мост</b>, <b>мандариновые весы</b> и <b>Рождественская почта Деду Морозу</b>. Все длительности округлены <b>вверх до 10 минут</b>: 6 → 10, 13 → 20.</p>
+<p class="lede rise" style="--d:.28s">Приезжаете из <b>Рязани</b> на машине, оставляете её на <b>перехватывающей парковке у «Котельников»</b> и добираетесь метро до начала прогулки. Четыре варианта: <b>Оптимальный</b> (по умолчанию), Максимальный, Экспресс на 4–5 часов и <b>Альтернативный</b> — вечерние витрины и декорации без Арбата, короче Экспресса. Световые тоннели <b>Никольской</b>, <b>Камергерский</b>, сияющая <b>Красная площадь</b>, <b>парящий мост</b>, <b>мандариновые весы</b> и <b>Рождественская почта Деду Морозу</b>. Все длительности округлены <b>вверх до 10 минут</b>: 6 → 10, 13 → 20.</p>
 <div class="stats rise" style="--d:.4s">
 <div class="st"><b id="stKm">≈8,5 км</b><span>пешком</span></div>
 <div class="st"><b id="stWalk">2 ч 20 м</b><span>ходьба</span></div>
@@ -820,7 +836,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <h3>До прогулки</h3><div class="sub" id="cdSub">2 января 2027 · суббота · старт в 13:00 (МСК)</div>
 <div class="seg d" id="tdaySeg" role="group" aria-label="День прогулки"><button type="button" data-tday="2" aria-pressed="true">2 января · сб</button><button type="button" data-tday="3" aria-pressed="false">3 января · вс</button></div>
 <div class="cg" id="cg"><div class="cell"><b id="cdD">–</b><span>дней</span></div><div class="cell"><b id="cdH">–</b><span>часов</span></div><div class="cell"><b id="cdM">–</b><span>минут</span></div><div class="cell"><b id="cdS">–</b><span>секунд</span></div></div>
-<p class="cnote">2 января — суббота, 3 января — воскресенье, оба дня внутри новогодних каникул. Фестиваль «Путешествие в Рождество», каток ГУМа, мандариновые весы и Рождественская почта работают; в центре выходного дня многолюдно с полудня — приезжайте раньше.</p>
+<p class="cnote">2 января — суббота, 3 января — воскресенье, оба дня внутри новогодних каникул. Фестиваль «Путешествие в Рождество», каток ГУМа, мандариновые весы и Рождественская почта работают; в Центре в выходной день многолюдно с полудня — приезжайте раньше.</p>
 </aside>
 </div>
 <div class="sky2" id="sky2" aria-hidden="true">
@@ -857,7 +873,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <div class="chips" id="hchips"></div><p class="hnote" id="hnote"></p></div>
 </div>
 <div class="wcard car reveal"><div class="wh"><h3>🚗 Рязань → парковка «Котельники»</h3><b id="wCarT">≈3 ч</b></div><div id="wCar"></div>
-<p class="wnote">Около <b>190 км</b> по М5 «Урал» / Новорязанскому шоссе. Перехватывающая парковка бесплатна <b>с 06:00 до 22:00</b> при не менее двух поездках на метро по той же «Тройке»; ночью — по тарифу. Условия и наличие мест — на <b>parking.mos.ru</b>. Рядом также парковки МЕГА «Белая Дача». <b>2 января — суббота, 3 января — воскресенье</b>, оба дня внутри новогодних каникул: утренних рабочих пробок на въезд нет, но центр и ярмарки в выходной многолюдны с полудня — выезжайте раньше и занимайте парковку до обеда.</p></div>
+<p class="wnote">Около <b>190 км</b> по М5 «Урал» / Новорязанскому шоссе. Перехватывающая парковка бесплатна <b>с 06:00 до 22:00</b> при не менее двух поездках на метро по той же «Тройке»; ночью — по тарифу. Условия и наличие мест — на <b>parking.mos.ru</b>. Рядом также парковки МЕГА «Белая Дача». <b>2 января — суббота, 3 января — воскресенье</b>, оба дня внутри новогодних каникул: утренних рабочих пробок на въезд нет, но в Центре в выходной день многолюдно с полудня — выезжайте раньше и занимайте парковку до обеда.</p></div>
 <div class="wcard reveal"><div class="wh"><h3>🚇 Туда: Котельники → <span id="wThereTo">Маяковская</span></h3><b id="wThereT">≈50 мин</b></div><div id="wThere"></div>
 <p class="wnote" id="wThereN"></p></div>
 <div class="wcard reveal"><div class="wh"><h3>🚇 Обратно: <span id="wBackF">Пушкинская</span> → Котельники</h3><b id="wBackT">≈40 мин</b></div><div id="wBack"></div><p class="wnote" id="wBackN"></p></div>
@@ -867,22 +883,21 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <button class="cb p" id="packGet" type="button">⤓ Скачать</button><button class="cb" id="packCheck" type="button">✓ Проверить</button><button class="cb e" id="packDel" type="button">🗑 Удалить</button></div>
 <div class="oprog" id="oprog" hidden><div class="obar"><i id="obar"></i></div><span class="otext" id="otext">0 / 0</span></div><p class="ostat" id="ostat">Пакет не загружен.</p></div>
 <div class="fact reveal"><h4>⏱ Время округлено вверх</h4><p>Каждая длительность — стоянка, переход, переезд, ожидание в метро — округляется <b>в большую сторону до 10 минут</b>: 6 → 10, 13 → 20. Расписание получается с запасом, а не «впритык»: в толпе и на морозе это честнее точных цифр.</p></div>
-<div class="fact reveal" style="--d:.06s"><h4>Почему 2–3 января</h4><p>Это <b>суббота и воскресенье</b> внутри новогодних каникул: фестиваль и каток работают, иллюминация включена полностью, а толп заметно меньше, чем <b>31 декабря и 1 января</b>. Световой день короткий: закат около <b>16:05</b> — планируйте реку и мост на «синий час».</p></div>
-<div class="fact reveal" style="--d:.12s"><h4>Оплата и время</h4><p>«Тройка» выгоднее разовых: поездка <b>~60–70 ₽</b>, пересадки внутри метро бесплатны. В «Экспрессе» и «Альтернативном» переездов в середине прогулки нет; в остальных вариантах при выборе «Без пересадок» добавляется одна отдельная поездка.</p></div>
-<div class="fact reveal" style="--d:.18s"><h4>Если устали раньше</h4><p>Уйти в метро можно почти в любой точке: <b>Тверская</b>, <b>Охотный Ряд</b>, <b>Китай-город</b> (7-я линия — сразу к машине), <b>Арбатская</b>, <b>Смоленская</b>. «Альтернативный» и так заканчивается у «Китай-города».</p></div>
+<div class="fact reveal" style="--d:.06s"><h4>Если устали раньше</h4><p>Уйти в метро можно почти в любой точке: <b>Тверская</b>, <b>Охотный Ряд</b>, <b>Китай-город</b> (7-я линия — сразу к машине), <b>Арбатская</b>, <b>Смоленская</b>. «Альтернативный» и так заканчивается у «Китай-города».</p></div>
 </div>
 </section>
 
 <section id="route">
 <div class="sh reveal"><span class="kick">01 · Путевой лист</span><h2>Маршрут: с севера к реке, с реки — на запад и вверх по бульварам</h2>
-<p>Линия строится пешеходным роутером OpenStreetMap — по тротуарам и переходам. Кнопки на полотне стоят двумя столбиками по краям и центрированы по вертикали: <b>слева</b> — масштаб, весь маршрут и переход к своей позиции; <b>справа</b> — прогулка, GPS, поиск, компас и запись трека. Круглый компас с курсом и градусами — в правом верхнем углу. Новый слой <b>«Декорации»</b> показывает нарядные витрины и рестораны из городской подборки, а также Рождественскую почту.</p></div>
+<p>Линия строится пешеходным роутером OpenStreetMap — по тротуарам и переходам. Кнопки на полотне стоят двумя столбиками по краям и центрированы по вертикали: <b>слева</b> — масштаб, весь маршрут и переход к своей позиции; <b>справа</b> — прогулка, GPS, поиск, компас и запись трека. Круглый компас с курсом и градусами — в правом верхнем углу. Вид карты выбирается списком: OSM, Яндекс или схема.</p></div>
 <div class="rgrid">
 <aside class="mcol" id="mcol" aria-label="Карта маршрута">
 <div class="grab mgrab" id="mGrab"></div>
 <div class="mhead" id="mHead"><h3>Карта прогулки</h3><div class="hud"><span id="hudStop">Точка 1</span><span class="hbar" id="hbar"><i id="hudFill"></i></span><span id="hudDist">0,0 км</span></div>
 <button class="mclose" id="mClose" type="button" data-close-map aria-label="Закрыть карту">✕<span>Закрыть</span></button></div>
 <div class="mbar" aria-label="Панель карты">
-<div class="seg" role="group" aria-label="Вид"><button id="mbMap" type="button" aria-pressed="true">🗺 Карта</button><button id="mbSch" type="button" aria-pressed="false">✎ Схема</button></div>
+<label class="vsel" for="viewSel"><span class="vh">Вид</span>
+<select id="viewSel" aria-label="Вид карты" title="Вид карты"><option value="osm">Карта OSM</option><option value="yandex">Яндекс карты</option><option value="schema">Схема</option></select></label>
 <div class="seg t" role="group" aria-label="Тема"><button id="segN" type="button" aria-pressed="false">☾ Ночь</button><button id="segD" type="button" aria-pressed="true">☀ День</button></div>
 <span class="grow"></span>
 <button class="ib" id="mbSearch" type="button" aria-label="Поиск ориентира" title="Поиск">🔍</button>
@@ -916,7 +931,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <div class="badge" id="geoBadge" role="status" aria-live="polite"><span class="gdot"></span><span class="btx" id="geoTx"></span><button id="geoGo" type="button" aria-label="Перейти к себе" title="Перейти к себе">⌖</button><button id="geoOff" type="button" aria-label="Выключить GPS" title="Выключить">✕</button></div>
 <div class="lgd" id="lgd">
 <button class="lgdh" id="lgdT" type="button" aria-expanded="true" aria-controls="lgdBody"><span>Условные знаки</span><i aria-hidden="true">▾</i></button>
-<div class="lgdm"><span class="scale" title="Масштаб"><i id="scaleFill"></i><b id="scaleTx">—</b></span><span class="attr">© OpenStreetMap</span></div>
+<div class="lgdm"><span class="scale" title="Масштаб"><i id="scaleFill"></i><b id="scaleTx">—</b></span><span class="attr" id="attrTx">© OpenStreetMap</span></div>
 <div class="lgdb" id="lgdBody">
 <span><i style="background:#ff4d5e"></i>план маршрута</span>
 <span><i style="background:#ffc247"></i>найденное место</span>
@@ -950,7 +965,7 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <div class="lcard reveal" id="whyCard"><h3>Почему именно так</h3>
 <div class="lvar"><span class="lcur">Сейчас выбран: <b id="lcVar">Оптимальный</b></span>
 <div class="seg r" role="group" aria-label="Сменить вариант маршрута"><button type="button" data-route="full" aria-pressed="false">🧭 Максимальный</button><button type="button" data-route="tri" aria-pressed="true">🎭 Оптимальный</button><button type="button" data-route="short" aria-pressed="false">⚡ Экспресс</button><button type="button" data-route="alt" aria-pressed="false">🎄 Альтернативный</button></div></div>
-<p>В <b>Максимальном</b> самая северная точка — Склифосовского, поэтому начинаем у «Сухаревской». В <b>Оптимальном</b> (по умолчанию) первые две точки убраны. <b>Экспресс</b> стартует с Тверской площади, без переездов, Арбат — меньше половины и с востока на запад. <b>Альтернативный</b> собран вокруг нарядного квартала: Тверская площадь с почтой Деду Морозу → <b>Камергерский переулок</b> → Кузнецкий мост → Театральная → <b>Никольская</b> → Красная площадь → Зарядье, <b>без Арбата</b>, и заканчивается у «Китай-города» — прямая ветка к машине. <b>Красная площадь и Зарядье</b> есть в любом варианте.</p><div class="wsum" id="wsum"></div></div>
+<p>В <b>Максимальном</b> самая северная точка — Склифосовского, поэтому начинаем у «Сухаревской». В <b>Оптимальном</b> вы сразу выходите к Маяковскому и идёте по Тверской. <b>Экспресс</b> стартует с Тверской площади, без переездов, Арбат — меньше половины и с востока на запад. <b>Альтернативный</b> собран вокруг нарядного квартала: Тверская площадь с почтой Деду Морозу → <b>Камергерский переулок</b> → Кузнецкий мост → Театральная → <b>Никольская</b> → Красная площадь → Зарядье, <b>без Арбата</b>, и заканчивается у «Китай-города» — прямая ветка к машине. <b>Красная площадь и Зарядье</b> есть в любом варианте.</p><div class="wsum" id="wsum"></div></div>
 <div class="tbar reveal"><button class="cb" id="tbToc" type="button">☰ Оглавление</button><button class="cb e" id="tbSearch" type="button">🔍 Поиск</button><button class="cb k" id="tbTrack" type="button">📈 Трек и сравнение</button><button class="cb e" id="tbSet" type="button">⚙ Настройки карты</button></div>
 <div class="macts reveal"><button class="cb p" id="raMap" type="button">🗺 Открыть карту</button><button class="cb" id="raSearch" type="button">🔍 Поиск</button></div>
 <div id="timeline"></div>
@@ -969,14 +984,14 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 <section id="tips">
 <div class="sh reveal"><span class="kick">03 · Из опыта экскурсовода</span><h2>Советы, чтобы поездка удалась</h2><p>Мелочи, которые отличают волшебный день от замёрзших ног, очередей и ночной дороги за рулём.</p></div>
 <div class="tgrid">
-<div class="tip dc reveal" id="decorCard"><em>✦</em><h3>Новогодние декорации и витрины</h3><p>Подборка эффектно украшенных городских точек и ресторанов центра. Всё это лежит рядом с маршрутами и включено в слой <b>«Декорации»</b> на карте и схеме; ищется поиском по названию.</p>
+<div class="tip dc reveal" id="decorCard"><em>✦</em><h3>Новогодние декорации и витрины</h3><p>Эффектно украшенные городские точки и рестораны центра — все они лежат рядом с маршрутами.</p>
 <ul>
 <li><b>Тверская площадь</b> — ярмарка, ёлка, мандариновые весы и почта.</li>
 <li><b>Рождественская почта Деду Морозу</b> — фестивальный домик: открытка, праздничный штемпель, почтовый ящик.</li>
 <li><b>Камергерский переулок</b> — световые арки и нарядные фасады у МХТ имени Чехова.</li>
 <li><b>Кузнецкий мост</b> — гирлянды над тротуаром, витрины и механические окна ЦУМа рядом.</li>
 <li><b>Ресторан Bolshoi</b> — в гостинице «Метрополь», Театральный проезд, 2.</li>
-<li><b>«Московский экспресс», Edomo, «Аист», Share</b> — рестораны с сезонным оформлением из городской подборки в квартале Тверской — Камергерского — Кузнецкого.</li>
+<li><b>«Московский экспресс», Edomo, «Аист», Share</b> — рестораны с сезонным оформлением в квартале Тверской — Камергерского — Кузнецкого.</li>
 </ul>
 <p style="margin-top:8px">У четырёх последних адресов на карте <b>пунктирный значок</b>: квартал указан ориентировочно, точный адрес, часы и наличие брони уточняйте перед выходом — оформление и график меняются по сезонам.</p></div>
 <div class="tip tg reveal" style="--d:.06s"><em>🍊</em><h3>Мандариновые весы</h3><p>На площадках фестиваля «Путешествие в Рождество» ставят <b>мандариновые весы</b>: встаёте на них — и вместо килограммов видите, <b>сколько мандаринов вас уравновешивают</b>. Ищите их на <b>Тверской, Триумфальной и Манежной</b> площадях и у площади Революции. Очередь короткая, фото отличное; список площадок сезона — на <b>mos.ru</b>.</p></div>
@@ -1014,8 +1029,8 @@ input[type=time]{font-size:1.03rem;min-width:116px;flex:1}
 
 <footer id="download"><div class="fin">
 <div class="fbrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff4d5e" d="M16 2l3.6 9.4L29 12l-7.4 6.2L24 28l-8-5.6L8 28l2.4-9.8L3 12l9.4-.6z"/></svg>Возьмите маршрут с собой</div>
-<div class="fdl"><button class="btn bg" id="dlGpx" type="button">⤓ GPX-трек плана</button><button class="btn bh" id="dlTrack" type="button">⤓ GPX пройденного пути</button><button class="btn bh" id="dlSvg" type="button">⤓ Схема (SVG)</button><button class="btn bh" id="dlPrint" type="button">⎙ Лист A4</button><button class="btn bh" id="dlCopy" type="button">⧉ План текстом</button></div>
-<p class="fnote">Прогулка планируется на 2 или 3 января 2027 года — субботу и воскресенье внутри новогодних каникул. Все длительности округлены вверх до 10 минут. Маршрут построен пешеходным профилем OSRM по данным OpenStreetMap; без сети используется офлайн-план по улицам — он приближённый. Рестораны и витрины из подборки декораций отмечены ориентировочно по кварталам: адреса, часы, брони и сезонное оформление уточняйте заранее. GPS-позиция, компас и трек обрабатываются только в браузере. Площадки фестиваля, мандариновые весы, Рождественская почта, условия парковки и перекрытия — на mos.ru, parking.mos.ru и сайте ГУМа. Офлайн-пакет требует запуска страницы через сервер или хостинг. Карта: © участники OpenStreetMap; резервные тайлы © Esri.</p>
+<div class="fdl"><button class="btn bg" id="dlGpx" type="button">⤓ GPX-трек плана</button><button class="btn bh" id="dlTrack" type="button">⤓ GPX пройденного пути</button><button class="btn bh" id="dlSvg" type="button">⤓ Схема (SVG)</button><button class="btn bh" id="dlPrint" type="button">⎙ Лист A4</button><button class="btn bh" id="dlGuide" type="button">⎙ Точки с описанием</button><button class="btn bh" id="dlCopy" type="button">⧉ План текстом</button></div>
+<p class="fnote">Прогулка планируется на 2 или 3 января 2027 года — субботу и воскресенье внутри новогодних каникул. Все длительности округлены вверх до 10 минут. Маршрут построен пешеходным профилем OSRM по данным OpenStreetMap; без сети используется офлайн-план по улицам — он приближённый. Рестораны и витрины подборки отмечены ориентировочно по кварталам: адреса, часы, брони и сезонное оформление уточняйте заранее. GPS-позиция, компас и трек обрабатываются только в браузере. Площадки фестиваля, мандариновые весы, Рождественская почта, условия парковки и перекрытия — на mos.ru, parking.mos.ru и сайте ГУМа. Офлайн-пакет требует запуска страницы через сервер или хостинг. Карта: © участники OpenStreetMap, © Яндекс; резервные тайлы © Esri.</p>
 </div></footer>
 
 <div id="print" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
@@ -1079,7 +1094,7 @@ suk:{n:"м. Сухаревская — старт",s:"Сухаревская",k:
 skl:{n:"НИИ им. Склифосовского",s:"Склифосовского",k:"sight",w:12,ll:[55.77375,37.6332],g:"wish",b:"Странноприимный дом графа Николая Шереметева (1794–1807), начатый по проекту Джакомо Кваренги: строгий римский фасад и полукруглая колоннада двора. Граф построил больницу для неимущих в память о жене Варваре. С 1923 года здесь НИИ скорой помощи имени Склифосовского.",see:["Фасад с Большой Сухаревской площади","Полукруглый курдонёр — римский двор в Москве"],tip:"Это действующая реанимация: смотрим с площади, тихо, без съёмки врачей и машин.",f:[]},
 tri:{n:"Триумфальная площадь",s:"Триумфальная пл.",k:"bonus",w:8,ll:[55.7699,37.5977],g:"extra",tg:1,b:"Маяковский на ветру — памятник 1954 года, у постамента по традиции читают стихи. Справа Концертный зал имени Чайковского в гирляндах, слева — Театр сатиры. В дни фестиваля на площади ставят мандариновые весы: встаёте на них — и вместо килограммов видите, сколько мандаринов вас уравновешивают.",see:["Памятник Маяковскому","Новогоднее убранство Концертного зала","Мандариновые весы фестиваля — ваш вес в мандаринах"],tip:"Если у «Маяковской» стоят шале ярмарки — берите безалкогольный глинтвейн, взвесьтесь на мандариновых весах и идём дальше.",f:[1,16]},
 tve:{n:"Тверская площадь",s:"Тверская пл.",k:"sight",w:15,ll:[55.762,37.6093],g:"wish",tg:1,dc:1,b:"Дом Моссовета — бывший дворец генерал-губернатора Матвея Казакова (1782), Юрий Долгорукий указывает в сторону Кремля. В праздники это одна из главных площадок фестиваля «Путешествие в Рождество»: шале, ёлки, карусель, мандариновые весы и Рождественская почта Деду Морозу — домик, где можно подписать открытку, поставить праздничный штемпель и опустить письмо в ящик.",see:["Моссовет и памятник Долгорукому","Ярмарочные шале и ёлка площади","Мандариновые весы у Моссовета","Рождественская почта Деду Морозу","Фасад Елисеевского (Тверская, 14)"],tip:"Запомните этот вид: вечером Моссовет станет золотым. На весы очередь 2–3 минуты; открытку на почте подпишите заранее — очередь двигается быстрее.",f:[1,6,8,13,16]},
-kam:{n:"Камергерский переулок",s:"Камергерский пер.",k:"bonus",w:15,ll:[55.7608,37.6142],g:"extra",dc:1,b:"Пешеходный переулок между Тверской и Большой Дмитровкой, названный по камергерам царского двора. Дом МХТ имени Чехова с чайкой на занавесе, световые арки над мостовой, нарядные фасады и витрины ресторанов — именно этот квартал чаще всего попадает в подборки самых эффектных новогодних декораций центра. Здесь же ищут «Московский экспресс» и «Аист».",see:["МХТ имени Чехова и световые арки","Нарядные витрины и фасады ресторанов","Вид на Тверскую через арку двора"],tip:"Смотрите вверх: половина красоты висит над мостовой._addresses ресторанов подборки уточняйте — оформление сезонное.",f:[8,14]},
+kam:{n:"Камергерский переулок",s:"Камергерский пер.",k:"bonus",w:15,ll:[55.7608,37.6142],g:"extra",dc:1,b:"Пешеходный переулок между Тверской и Большой Дмитровкой, названный по камергерам царского двора. Дом МХТ имени Чехова с чайкой на занавесе, световые арки над мостовой, нарядные фасады и витрины ресторанов — этот квартал чаще всего попадает в подборки самых эффектных новогодних декораций центра. Здесь же ищут «Московский экспресс» и «Аист».",see:["МХТ имени Чехова и световые арки","Нарядные витрины и фасады ресторанов","Вид на Тверскую через арку двора"],tip:"Смотрите вверх: половина красоты висит над мостовой. Адреса ресторанов подборки уточняйте заранее — оформление сезонное.",f:[8,14]},
 sto:{n:"Столешников переулок",s:"Столешников пер.",k:"bonus",w:6,ll:[55.7635,37.6145],g:"extra",dc:1,b:"Пешеходный переулок царских столешников — ткачей скатертей. Сегодня здесь витрины и световые инсталляции: арки, шары, звёздное небо прямо над головой.",see:["Световые арки над мостовой","Витрины бутиков"],tip:"Смотрите вверх: половина красоты висит над мостовой.",f:[8,16]},
 kuz:{n:"Кузнецкий мост",s:"Кузнецкий мост",k:"sight",w:10,ll:[55.7623,37.6206],g:"wish",dc:1,b:"Улица французских модисток XIX века: за шляпками ехали сюда со всей Москвы. Мост через Неглинную давно убран в трубу, а имя осталось. В декабре и январе — гирлянды над тротуаром и самые нарядные витрины города; в подборке новогодних декораций этот квартал стоит рядом с Камергерским. Здесь же ищут ресторан Edomo.",see:["Праздничная иллюминация улицы","Витрины и фасады домов моды","Готический бок ЦУМа со стороны Рождественки"],tip:"Здесь же станция «Кузнецкий Мост» 7-й линии — запасной выход к машине без пересадок. Туалеты — в ЦУМе, 5-й этаж.",f:[9,14]},
 tea:{n:"Театральная площадь",s:"Театральная пл.",k:"sight",w:15,ll:[55.7595,37.6187],g:"wish",dc:1,b:"Квадрига Аполлона Клодта над портиком Большого, подсвеченные чаши фонтанов, майолика Врубеля «Принцесса Грёза» на «Метрополе» — и ресторан Bolshoi в том же «Метрополе» (Театральный проезд, 2) с новогодним оформлением. Обойдите ЦУМ: механические новогодние витрины с движущимися куклами — бесплатное представление.",see:["Большой театр в подсветке","Механические витрины ЦУМа","Метрополь, Принцесса Грёза и ресторан Bolshoi"],tip:"Витрины ЦУМа оживают каждые несколько минут — дождитесь движения. Ужин в Bolshoi — по брони и заметно дороже фудкортов.",f:[4,14]},
@@ -1097,7 +1112,6 @@ arbe:{n:"Арбат — с запада на восток",s:"Арбат (зап
 arbp:{n:"Арбатская площадь — конец Арбата",s:"Арбатская пл.",k:"bonus",w:8,ll:[55.7521,37.6018],g:"extra",b:"Восточные ворота Арбата: «Прага» позади, впереди — Бульварное кольцо. Отсюда начинается самая тихая часть вечерней Москвы: Никитский и Тверской бульвары в гирляндах, и прямая дорога к метро 7-й линии.",see:["Начало Никитского бульвара","Подсвеченные аллеи Бульварного кольца"],tip:"Дальше идём строго на север по бульварам — не сворачивайте на Новый Арбат.",f:[8]},
 bul:{n:"Никитский и Тверской бульвары",s:"Бульвары",k:"bonus",w:10,ll:[55.757,37.6015],g:"extra",b:"Бульварное кольцо зимой — аллеи в световых гирляндах, скамейки под снегом и особняки. Никитский бульвар приводит к Никитским воротам, дальше начинается Тверской бульвар — самый длинный и нарядный.",see:["Никитские ворота и особняки Большой Никитской","Тверской бульвар: аллея, гирлянды, памятники"],tip:"Здесь тихо и красиво — лучшая пауза перед метро.",f:[]},
 push:{n:"Пушкинская площадь — финиш",s:"Финиш · Пушкинская",k:"terminal",w:0,ll:[55.7654,37.604],g:"extra",b:"Финал — Пушкинская площадь: памятник поэту, здание «Известий» и вход в метро «Пушкинская» 7-й линии. Отсюда 11 остановок до «Котельников» без единой пересадки.",see:["Памятник Пушкину и иллюминация площади","Вход в «Пушкинскую» (7) — прямая ветка"],tip:"Вам нужен вход фиолетовой линии в сторону «Котельников», не переход на «Тверскую».",f:[12,6]}};
-SP.kam.tip="Смотрите вверх: половина красоты висит над мостовой. Адреса ресторанов из подборки уточняйте заранее — оформление сезонное.";
 var V_TRI_TVE=[[55.7693,37.5985],[55.7685,37.5995],[55.7676,37.6006],[55.7668,37.6016],[55.766,37.6026],[55.7652,37.6036],[55.7644,37.6046],[55.7636,37.6056],[55.7628,37.6066],[55.76235,37.6076]];
 var V_TVE_STO=[[55.7623,37.6083],[55.7626,37.6093],[55.76285,37.6108],[55.7631,37.6125],[55.7633,37.6136]];
 var V_STO_KUZ=[[55.7637,37.616],[55.7639,37.6172],[55.7635,37.618],[55.763,37.6192]];
@@ -1137,8 +1151,8 @@ var TAIL_A=["hop","arbe","arbp","bul","push"],TAIL_B=["arb","smo"],TAIL_S=["arbq
 var DWS={short:{tve:20,kuz:10,tea:20,red:40,zar:30,alex:20,arbq:30,arbf:0},alt:{tve:20,kam:20,kuz:20,tea:20,nik:20,red:40,zar:30,kit:0}};
 var ROUTES={
 full:{name:"Максимальный",short:"Максимальный",ico:"🧭",desc:"Полный путевой лист: старт у «Сухаревской», НИИ Склифосовского, дальше все площади центра, река, Арбат и бульвары.",from:"Сухаревская"},
-tri:{name:"Оптимальный",short:"Оптимальный",ico:"🎭",desc:"Выбран по умолчанию. Старт от Триумфальной площади: точки 1 и 2 максимального маршрута убраны, дальше маршрут без изменений.",from:"Маяковская"},
-short:{name:"Экспресс · 4–5 часов",short:"Экспресс",ico:"⚡",desc:"Старт с Тверской площади. Без переездов на метро: Столешников и Никольская проходятся насквозь, стоянки короче. Арбат — с востока на запад и меньше чем наполовину, с возвратом к «Арбатской».",from:"Охотный Ряд",target:[240,300]},
+tri:{name:"Оптимальный",short:"Оптимальный",ico:"🎭",desc:"Старт от Триумфальной площади: сразу выходите к Маяковскому и идёте по Тверской, дальше — все площади центра, река, Арбат и бульвары.",from:"Маяковская"},
+short:{name:"Экспресс · 4–5 часов",short:"Экспресс",ico:"⚡",desc:"Старт с Тверской площади. Без переездов на метро: Столешников и Никольская проходятся насквозь. Арбат — с востока на запад и меньше чем наполовину, с возвратом к «Арбатской».",from:"Охотный Ряд",target:[240,300]},
 alt:{name:"Альтернативный",short:"Альтернативный",ico:"🎄",desc:"Самый «витринный» вариант и короче Экспресса: Тверская площадь с почтой Деду Морозу → Камергерский переулок → Кузнецкий мост → Театральная → Никольская → Красная площадь → Зарядье. Арбата нет вовсе; финиш у «Китай-города» — 7-я линия до машины без пересадок.",from:"Охотный Ряд"}};
 var FOOD=[
 {i:1,ic:"🫖",n:"Ярмарочные шале «Путешествия в Рождество»",w:"Тверская площадь и у «Маяковской»",t:"snack",tl:"Перекус",p:"150–400 ₽",mn:150,ll:[55.7617,37.61],d:"Чай из самовара, трдельник, блины с мёдом, безалкогольный глинтвейн, пончики. Рядом — мандариновые весы и Рождественская почта.",no:"Фестиваль работает до середины января; карты принимают везде."},
@@ -1190,10 +1204,10 @@ var MARKS=[
 {n:"Боровицкая башня",ll:[55.7508,37.6092],g:"★",l:1,x:-17,y:15,a:"end",d:"Юго-западный угол Кремля, вход через Александровский сад."},
 {n:"Никитские ворота",ll:[55.757,37.6015],g:"◇",l:1,x:-17,y:-12,a:"end",d:"Стык Никитского и Тверского бульваров."},
 {n:"Третьяковская галерея",ll:[55.7415,37.6208],g:"◈",l:1,x:-17,y:15,a:"end",d:"Ориентир к югу, Лаврушинский переулок."},
-{n:"Ресторан «Московский экспресс»",ll:[55.76125,37.6112],g:"◍",l:2,x:17,y:-13,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением из городской подборки. Квартал Тверской и Камергерского указан ориентировочно — точный адрес, часы и бронь уточняйте."},
-{n:"Ресторан Edomo",ll:[55.76262,37.6196],g:"◍",l:2,x:17,y:16,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением из городской подборки, квартал Кузнецкого моста. Адрес и часы уточняйте."},
-{n:"Ресторан «Аист»",ll:[55.76158,37.6155],g:"◍",l:2,x:-17,y:18,a:"end",dc:1,ap:1,d:"Ресторан с новогодним оформлением из городской подборки, квартал Камергерского и Большой Дмитровки. Адрес и часы уточняйте."},
-{n:"Ресторан Share",ll:[55.76012,37.6166],g:"◍",l:2,x:17,y:-14,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением из городской подборки, квартал Камергерского и Неглинной. Адрес и часы уточняйте."},
+{n:"Ресторан «Московский экспресс»",ll:[55.76125,37.6112],g:"◍",l:2,x:17,y:-13,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением. Квартал Тверской и Камергерского указан ориентировочно — точный адрес, часы и бронь уточняйте."},
+{n:"Ресторан Edomo",ll:[55.76262,37.6196],g:"◍",l:2,x:17,y:16,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением, квартал Кузнецкого моста. Адрес и часы уточняйте."},
+{n:"Ресторан «Аист»",ll:[55.76158,37.6155],g:"◍",l:2,x:-17,y:18,a:"end",dc:1,ap:1,d:"Ресторан с новогодним оформлением, квартал Камергерского и Большой Дмитровки. Адрес и часы уточняйте."},
+{n:"Ресторан Share",ll:[55.76012,37.6166],g:"◍",l:2,x:17,y:-14,a:"start",dc:1,ap:1,d:"Ресторан с новогодним оформлением, квартал Камергерского и Неглинной. Адрес и часы уточняйте."},
 {n:"Мандариновые весы · пл. Революции",ll:[55.75635,37.6208],g:"🍊",l:2,x:-17,y:-16,a:"end",tg:1,d:"У бронзовых скульптур площади Революции — весы, считающие мандарины вместо килограммов."},
 {n:"Воскресенские ворота",ll:[55.7551,37.6184],g:"◇",l:2,x:-17,y:19,a:"end",d:"Нулевой километр российских дорог."},
 {n:"Б. Москворецкий мост",ll:[55.7498,37.6233],g:"≋",l:2,x:-17,y:17,a:"end",d:"Вид на собор Василия Блаженного и Кремль."},
@@ -1259,7 +1273,7 @@ d:{ac:7,nd:[{n:"Китай-город",l:"6/7"},{n:"Котельники",l:"7"}
 var WS=75,CKM=190,START=780,BUF=20,DRV=180;
 (function(){var v=parseInt(st("startMin"),10);if(isFinite(v))START=cl(c10(v),0,1430);v=parseInt(st("buffer"),10);if(isFinite(v))BUF=cl(c10(v),0,60);v=parseInt(st("drive"),10);if(isFinite(v))DRV=cl(c10(v),120,330)})();
 var SNOW_N=30,SNOW_FPS=24;
-var S={route:(function(){var r=st("route");return r==="full"||r==="short"||r==="alt"?r:"tri"})(),plan:st("plan")==="b"?"b":"a",tday:(st("tday")==="3"?3:2),mode:"map",theme:st("theme")==="night"?"night":"day",food:true,metro:true,marks:true,decor:st("decor")!=="0",tl:true,snow:st("snow")!=="0",alt:false,read:false,act:1,spd:1.5,touch:0,fit:false,geo:false,follow:false,det:st("detail")||"auto",lgd:st("lgd")==="0"?false:true};
+var S={route:(function(){var r=st("route");return r==="full"||r==="short"||r==="alt"?r:"tri"})(),plan:st("plan")==="b"?"b":"a",tday:(st("tday")==="3"?3:2),mode:"map",provider:st("provider")==="yandex"?"yandex":"osm",theme:st("theme")==="night"?"night":"day",food:true,metro:true,marks:true,decor:st("decor")!=="0",tl:true,snow:st("snow")!=="0",alt:false,read:false,act:1,spd:1.5,touch:0,fit:false,geo:false,follow:false,det:st("detail")||"auto",lgd:st("lgd")==="0"?false:true};
 if(RM)S.snow=false;
 var STOPS=[],LEGS=[],byId={},rides=[],IDX=[];
 var PTS=[],CUM=[],TOT=1,LS=[],SD=[],src="local",FIN=780,wMin=0,dMin=0,tMin=0,wDist=0;
@@ -1267,8 +1281,8 @@ var tour={on:false,d:0,ev:0,pause:0,pan:0,prog:0,done:false};
 var K={pts:[],rec:false,ms:0,dist:0,max:0,seen:{},t0:null,tick:null};
 var C={on:false,h:null,lis:false,raf:0};
 var gw=null,gp=null,gerr=null,pendingCenter=false;
-var map=null,tiles=null,line=null,glow=null,progL=null,altL=null,altG=null,rideG=null,fG=null,mG=null,kA=null,kB=null,kC=null,kD=null,wk=null,mk={},fmk={},gm=null,gc=null,kl=null,ks=null,foundM=null,pinOn=null,pinPending=0;
-var dead=false,loading=false,routing=false;
+var map=null,mapProvider=null,tiles=null,line=null,glow=null,progL=null,altL=null,altG=null,rideG=null,fG=null,mG=null,kA=null,kB=null,kC=null,kD=null,wk=null,mk={},fmk={},gm=null,gc=null,kl=null,ks=null,foundM=null,pinOn=null,pinPending=0;
+var dead=false,loading=false,routing=false,printMode="sheet",yCRS=null;
 var found=null,mapOn=false,menuOn=false,sheet=null,sheetId=1,lockY=0,focusBack=null;
 var sv={cx:500,cy:450,z:1},dirty=true,dens=-1,geoT=0,schPending=false,lenKey="",lenVal=0;
 var refs={svg:null,wk:null,pr:null,len:0,ar:null,pt:[0,0]};
@@ -1328,7 +1342,6 @@ function syncRouteUI(){
  hm("vDesc","<b>"+esc(R.name)+"</b> · "+esc(R.desc));
  var chips='<span class="chipx">Точек <b>'+STOPS.length+'</b></span><span class="chipx">Прогулка <b>'+dur(d)+'</b></span><span class="chipx">Пешком <b>'+km(wDist)+' км</b></span><span class="chipx tg">'+tripDateFull()+'</span><span class="chipx">Время ↑ до 10 мин</span>';
  if(R.target)chips+='<span class="chipx '+(ok?"ok":"wn")+'">Цель 4–5 ч: <b>'+(ok?"попадаем":d<R.target[0]?"короче":"длиннее")+'</b></span>';
- if(S.route==="tri")chips+='<span class="chipx tg">Точки 1–2 убраны</span>';
  if(sh)chips+='<span class="chipx tg">Старт: Тверская пл.</span><span class="chipx tg">Без переездов</span><span class="chipx tg">Арбат &lt;½, восток→запад</span>';
  if(al){var diff=planDur("short")-planDur("alt");
   chips+='<span class="chipx tg">Без Арбата</span><span class="chipx tg">Камергерский + Никольская</span><span class="chipx ok">Финиш: 0 пересадок</span>';
@@ -1436,6 +1449,11 @@ function filterFood(quiet){
 }
 function showFood(i){var c=$("food-"+i);if(c&&!c.hidden)return;ff.t="all";ff.cheap=false;all("#foodFilters [data-type]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-type")==="all"))});pr("cheap",false);filterFood()}
 function routeBtns(){return ["full","tri","short","alt"].map(function(k){return '<button class="cb r" type="button" data-route="'+k+'" aria-pressed="'+(S.route===k)+'">'+ROUTES[k].ico+" "+ROUTES[k].short+"</button>"}).join("")}
+function viewVal(){return S.mode==="schema"?"schema":S.provider}
+function viewOpts(){return [["osm","Карта OSM"],["yandex","Яндекс карты"],["schema","Схема"]]}
+function viewSelect(id,attr){var v=viewVal();return '<select id="'+id+'" '+attr+' aria-label="Вид карты">'+viewOpts().map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'}
+function syncViewUI(){var v=viewVal();["viewSel","mView"].forEach(function(i){var e=$(i);if(e&&e.value!==v)e.value=v});
+ tx("attrTx",S.mode==="schema"?"© OpenStreetMap":S.provider==="yandex"?"© Яндекс":"© OpenStreetMap")}
 function renderToc(){tx("shTitle","Оглавление маршрута");hm("shBody",'<p class="tsub">'+esc(ROUTES[S.route].name)+' · '+tripDateFull()+' · '+STOPS.length+' точек · ≈'+km(wDist)+' км · '+T(START)+'–'+T(FIN)+'</p><div class="gr" style="margin-bottom:11px">'+routeBtns()+'</div>'+STOPS.map(function(s){var d=K.seen[s.id];return '<button class="ti '+kind(s)+(S.act===s.id?" on":"")+'" type="button" data-toc="'+s.id+'"><span class="tn">'+(s.k==="metro"?"M":s.id)+'</span><span class="tnm">'+esc(s.n)+(s.tg?" 🍊":s.dc?" ✦":"")+'<small>⏱ '+s.dur+(d?" · ✓ пройдено в "+d:"")+'</small></span><span class="ttm">'+s.time+'</span></button>'}).join(""))}
 function renderDetail(id){var s=byId[id];if(!s)return;sheetId=id;setAct(id);tx("shTitle","Точка "+s.id+" · "+s.s);var tag=s.k==="metro"?'<span class="tag m">переезд на метро</span>':s.g==="must"?'<span class="tag must">обязательно</span>':s.g==="wish"?'<span class="tag wish">из списка</span>':'<span class="tag extra">бонусом</span>';var h=['<div class="dc"><span class="tag t">'+s.time+'</span><span class="tag d">⏱ '+s.dur+'</span>'+tag+(s.tg?'<span class="tag tg">🍊 весы</span>':'')+(s.dc?'<span class="tag dc">✦ декорации</span>':'')+(K.seen[s.id]?'<span class="tag k">✓ '+K.seen[s.id]+'</span>':'')+'</div><p class="db">'+esc(s.b)+'</p><ul class="dsc">'+s.see.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="dt"><b>Совет:</b> '+esc(s.tip)+'</div>'];
 if(id<STOPS.length){var l=LS[id-1];h.push('<div class="dl">'+(l.mode==="metro"?"🚇 Переезд":"🚶 Дальше пешком")+': <b>'+l.min+' мин · '+dist(l.w)+'</b><br>'+esc(LEGS[id-1].no)+'</div>')}
@@ -1445,13 +1463,13 @@ hm("shBody",h.join(""));$("shBody").scrollTop=0}
 function swb(i,l,v,c){return '<button class="sw'+(c?" "+c:"")+'" type="button" data-sw="'+i+'" aria-pressed="'+(v?"true":"false")+'"><span class="tr"></span>'+l+'</button>'}
 function renderSet(){tx("shTitle","Настройки карты");var h=[],R=ROUTES[S.route],ok=targetOk();
 h.push('<div class="grp rt"><h4>Вариант маршрута и день</h4><div class="gr">'+routeBtns()+'</div><div class="gr"><div class="seg d"><button type="button" data-tday="2" aria-pressed="'+(S.tday===2)+'">2 января · суббота</button><button type="button" data-tday="3" aria-pressed="'+(S.tday===3)+'">3 января · воскресенье</button></div></div><p class="sst">'+esc(R.desc)+'<br><b>'+STOPS.length+' точек · '+dur(routeDur())+' · ≈'+km(wDist)+' км</b>'+(R.target?' · цель 4–5 ч: <b>'+(ok?"попадаем":"вне цели")+'</b>':'')+'</p></div>');
-h.push('<div class="grp"><h4>Вид и тема</h4><div class="gr"><div class="seg"><button type="button" data-mode="map" aria-pressed="'+(S.mode==="map")+'">🗺 Карта OSM</button><button type="button" data-mode="schema" aria-pressed="'+(S.mode==="schema")+'">✎ Схема</button></div><div class="seg t"><button type="button" data-theme="night" aria-pressed="'+(S.theme==="night")+'">☾ Ночь</button><button type="button" data-theme="day" aria-pressed="'+(S.theme==="day")+'">☀ День</button></div></div>');
+h.push('<div class="grp"><h4>Вид и тема</h4><div class="gr"><label for="mView">Вид карты</label>'+viewSelect("mView","data-view")+'<div class="seg t"><button type="button" data-theme="night" aria-pressed="'+(S.theme==="night")+'">☾ Ночь</button><button type="button" data-theme="day" aria-pressed="'+(S.theme==="day")+'">☀ День</button></div></div>');
 h.push('<div class="gr"><label for="mDet">Детализация схемы</label><select id="mDet" data-det>'+[["auto","Авто — по масштабу"],["0","Обзор"],["1","Основное"],["2","Подробно"],["3","Детально"],["4","Максимум"]].map(function(o){return '<option value="'+o[0]+'"'+(String(S.det)===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>');
-h.push('<div class="gr"><button class="cb" type="button" data-lgd>'+(S.lgd?"▾ Свернуть условные знаки":"▸ Развернуть условные знаки")+'</button><button class="cb e" type="button" data-fit>⤢ Весь маршрут</button></div><p class="sst">Двойной тап по карте или схеме тоже показывает весь маршрут.</p></div>');
-h.push('<div class="grp"><h4>Слои и погода</h4><div class="sws">'+swb("food","Еда",S.food)+swb("metro","Метро",S.metro)+swb("marks","Ориентиры",S.marks,"i")+swb("decor","Декорации ✦",S.decor)+swb("tl","Трек на карте",S.tl,"i")+swb("alt","Ветка ХХС",S.alt,"i")+swb("snow","Снег ❄",S.snow,"i")+'</div><p class="sst" style="margin-top:8px">Слой «Декорации» — нарядные витрины, рестораны из городской подборки и Рождественская почта. Пунктирный значок означает, что адрес указан по кварталу ориентировочно.</p></div>');
+h.push('<div class="gr"><button class="cb" type="button" data-lgd>'+(S.lgd?"▾ Свернуть условные знаки":"▸ Развернуть условные знаки")+'</button><button class="cb e" type="button" data-fit>⤢ Весь маршрут</button></div><p class="sst">Двойной тап по карте или схеме показывает весь маршрут.</p></div>');
+h.push('<div class="grp"><h4>Слои и погода</h4><div class="sws">'+swb("food","Еда",S.food)+swb("metro","Метро",S.metro)+swb("marks","Ориентиры",S.marks,"i")+swb("decor","Декорации ✦",S.decor)+swb("tl","Трек на карте",S.tl,"i")+swb("alt","Ветка ХХС",S.alt,"i")+swb("snow","Снег ❄",S.snow,"i")+'</div></div>');
 h.push('<div class="grp"><h4>Навигация</h4><div class="sws">'+swb("geo","Показывать меня",S.geo,"g")+swb("follow","Следить за мной",S.follow,"g")+swb("cmp","Компас",C.on,"i")+swb("rec","Запись трека",K.rec,"k")+swb("read","Следить за чтением",S.read,"i")+'</div><p class="sst" style="margin-top:9px">'+esc(geoText())+'</p><div class="gr" style="margin-top:9px"><button class="cb" type="button" data-k="go">⌖ Перейти к себе</button><button class="cb k" type="button" data-k="gpx">⤓ GPX трека</button></div></div>');
-h.push('<div class="grp"><h4>Прогулка по маршруту</h4><div class="gr"><label for="mSpd">Скорость</label><input type="range" id="mSpd" data-spd min="0.5" max="4" step="0.5" value="'+S.spd+'"><span id="mSpeedVal">'+String(S.spd).replace(".",",")+'×</span></div><div class="gr"><button class="cb p" type="button" data-tour="play">'+(tour.on?"⏸ Пауза":"▶ Прогулка")+'</button><button class="cb" type="button" data-tour="reset">⟲ Сначала</button></div><div class="gr"><label for="mStart">Старт</label><input type="time" id="mStart" data-start value="'+hhmm(START)+'" step="600"><span class="fchip">Финиш <b>'+T(FIN)+'</b></span></div><p class="sst">Анимация: <b>'+(tour.on?"прогулка":snowOn()?"снег":"простой")+'</b>. Длительности округлены вверх до 10 минут.</p></div>');
-h.push('<div class="grp"><h4>Скачать</h4><div class="gr"><button class="cb e" type="button" data-ex="gpx">⤓ GPX плана</button><button class="cb e" type="button" data-ex="track">⤓ GPX трека</button><button class="cb e" type="button" data-ex="svg">⤓ SVG</button><button class="cb e" type="button" data-ex="copy">⧉ План</button></div><p class="sst" style="margin-top:8px">Печать листа A4 — в разделе «Скачать» внизу страницы.</p></div>');
+h.push('<div class="grp"><h4>Прогулка по маршруту</h4><div class="gr"><label for="mSpd">Скорость</label><input type="range" id="mSpd" data-spd min="0.5" max="4" step="0.5" value="'+S.spd+'"><span id="mSpeedVal">'+String(S.spd).replace(".",",")+'×</span></div><div class="gr"><button class="cb p" type="button" data-tour="play">'+(tour.on?"⏸ Пауза":"▶ Прогулка")+'</button><button class="cb" type="button" data-tour="reset">⟲ Сначала</button></div><div class="gr"><label for="mStart">Старт</label><input type="time" id="mStart" data-start value="'+hhmm(START)+'" step="600"><span class="fchip">Финиш <b>'+T(FIN)+'</b></span></div><p class="sst">Длительности округлены вверх до 10 минут.</p></div>');
+h.push('<div class="grp"><h4>Скачать</h4><div class="gr"><button class="cb e" type="button" data-ex="gpx">⤓ GPX плана</button><button class="cb e" type="button" data-ex="track">⤓ GPX трека</button><button class="cb e" type="button" data-ex="svg">⤓ SVG</button><button class="cb e" type="button" data-ex="copy">⧉ План</button></div><p class="sst" style="margin-top:8px">Печать листа A4 и списка точек с описанием — в разделе «Скачать» внизу страницы.</p></div>');
 h.push('<div class="grp"><h4>Состояние маршрута</h4><p class="sst"><b>'+(src==="osm"?"Маршрут OSM: тротуары и переходы":"Офлайн-план по улицам")+'</b> · '+km(wDist)+' км · '+T(START)+'–'+T(FIN)+(dead?'<br>Тайлы недоступны — работает схема. <button class="mini" type="button" data-retry>↻ Попробовать снова</button>':'')+'</p></div>');
 hm("shBody",h.join(""))}
 function renderTrack(){tx("shTitle","Трек и сравнение с планом");var c=cmpK(),has=K.pts.length>1,sp=K.ms>0?K.dist/(K.ms/36e5):0,eta=has&&sp>.5?dur(c10((wDist-c.cov)/sp*60)):"—";var h=[];
@@ -1466,7 +1484,7 @@ function hl(t,lim){var s=String(t),q=nz(sQ);if(lim&&s.length>lim){var n0=nz(s),i
 var ws=q.split(" ").filter(function(x){return x.length>1}),n=nz(s),mask=[],i;for(i=0;i<s.length;i++)mask.push(false);ws.forEach(function(w){var f=0,idx,g=0;while((idx=n.indexOf(w,f))>=0&&g++<200){for(var k=idx;k<idx+w.length&&k<s.length;k++)mask[k]=true;f=idx+w.length}});var out="",op=false;for(i=0;i<s.length;i++){if(mask[i]&&!op){out+="<mark>";op=true}if(!mask[i]&&op){out+="</mark>";op=false}out+=esc(s[i])}if(op)out+="</mark>";return out}
 function tlabel(t){return t==="mark"?"ориентир":t==="stop"?"точка маршрута":t==="food"?"еда":"метро"}
 function renderSearch(){tx("shTitle","Поиск по ориентирам и описаниям");var ch=[["all","Всё"],["mark","Ориентиры"],["stop","Точки"],["food","Еда"],["metro","Метро"]];
-hm("shBody",'<div class="sri"><span>🔍</span><input id="srIn" type="search" inputmode="search" autocomplete="off" placeholder="Название или фрагмент описания…" value="'+esc(sQ)+'" aria-label="Поиск"><button type="button" id="srX" aria-label="Очистить">✕</button></div><div class="srt"><span>🎯</span><span>Результат откроется на <b>'+(S.mode==="schema"?"схеме":"карте OSM")+'</b>. Попробуйте «декорации», «почта», «Bolshoi», «Edomo» или «туалет».</span></div><div class="src">'+ch.map(function(c){return '<button class="srchip" type="button" data-srt="'+c[0]+'" aria-pressed="'+(sType===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="srm" id="srMeta"></div><div class="srl" id="srList"></div>');
+hm("shBody",'<div class="sri"><span>🔍</span><input id="srIn" type="search" inputmode="search" autocomplete="off" placeholder="Название или фрагмент описания…" value="'+esc(sQ)+'" aria-label="Поиск"><button type="button" id="srX" aria-label="Очистить">✕</button></div><div class="srt"><span>🎯</span><span>Результат откроется на <b>'+(S.mode==="schema"?"схеме":S.provider==="yandex"?"Яндекс картах":"карте OSM")+'</b>. Попробуйте «декорации», «почта», «Bolshoi» или «туалет».</span></div><div class="src">'+ch.map(function(c){return '<button class="srchip" type="button" data-srt="'+c[0]+'" aria-pressed="'+(sType===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="srm" id="srMeta"></div><div class="srl" id="srList"></div>');
 renderHits();var inp=$("srIn");if(inp){inp.addEventListener("input",function(){sQ=this.value;sCur=0;renderHits()});inp.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();sCur=Math.min(sCur+1,sHits.length-1);curPaint()}else if(e.key==="ArrowUp"){e.preventDefault();sCur=Math.max(sCur-1,0);curPaint()}else if(e.key==="Enter"){e.preventDefault();if(sHits[sCur])pick(sHits[sCur])}})}
 on("srX","click",function(){sQ="";var i=$("srIn");if(i){i.value="";i.focus()}sCur=0;renderHits()})}
 function curPaint(){var l=$("srList");if(!l)return;all(".srit",l).forEach(function(e,i){e.classList.toggle("cur",i===sCur)});var c=l.children[sCur];if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"})}
@@ -1479,10 +1497,30 @@ function foundBadge(){var b=$("foundBadge");if(!b)return;if(!found){b.classList.
 function applyFound(){if(!found)return;if(S.mode==="schema"){dirty=true;renderSchSoon()}else showFoundMap();foundBadge()}
 function pick(r){if(!r)return;closeSheet(true);found={n:r.n,d:r.d,ll:r.ll,g:r.g,t:r.t,i:r.i};if((r.dc||r.ps)&&!S.decor)setDecor(true);var act=function(){if(S.mode==="schema"||!map){if(S.mode!=="schema")setMode("schema");clearFoundMap();var q=P(r.ll);sv.z=Math.max(sv.z,2.2);sv.cx=cl(q[0],0,1e3);sv.cy=cl(q[1],0,900);dirty=true;renderSch();schView()}else{map.flyTo(r.ll,Math.max(map.getZoom(),17),{duration:.85});showFoundMap()}if(r.t==="stop")setAct(r.i);foundBadge();toast("Нашёл: "+r.n);ping()};if(mob()&&!mapOn)openMap(act);else act()}
 function openSearch(){sCur=0;openSheet("search")}
-var PROV=[{u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",s:"abc",mx:19,at:'© OpenStreetMap'},{u:"https://tile.openstreetmap.de/{z}/{x}/{y}.png",mx:18,at:"© OpenStreetMap · openstreetmap.de"},{u:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",mx:19,at:"Tiles © Esri"}];
+var PROV_OSM=[{u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",s:"abc",mx:19,at:"© OpenStreetMap"},{u:"https://tile.openstreetmap.de/{z}/{x}/{y}.png",mx:18,at:"© OpenStreetMap · openstreetmap.de"},{u:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",mx:19,at:"Tiles © Esri"}];
+var PROV_YA=[{u:"https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=1&lang=ru_RU",mx:19,at:"© Яндекс"},{u:"https://vec0{s}.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=1&lang=ru_RU",s:"1234",mx:19,at:"© Яндекс"}];
+function provs(){return S.provider==="yandex"?PROV_YA:PROV_OSM}
+function yandexCRS(){if(yCRS)return yCRS;
+ var R=6378137,E=0.0818191908426,d=R*Math.PI,sc=0.5/(Math.PI*R);
+ var proj={bounds:L.bounds([-d,-d],[d,d]),
+  project:function(ll){var k=Math.PI/180,lat=ll.lat*k,ts=Math.tan(Math.PI/4+lat/2),es=E*Math.sin(lat);
+   return new L.Point(ll.lng*k*R,R*Math.log(ts*Math.pow((1-es)/(1+es),E/2)))},
+  unproject:function(p){var k=180/Math.PI,t=Math.exp(p.y/R),lat=Math.PI/2-2*Math.atan(1/t);
+   for(var i=0;i<12;i++){var es=E*Math.sin(lat),T2=t*Math.pow((1+es)/(1-es),E/2),n=2*Math.atan(T2)-Math.PI/2;
+    if(Math.abs(n-lat)<1e-12){lat=n;break}lat=n}
+   return new L.LatLng(lat*k,p.x/R*k)}};
+ yCRS=L.extend({},L.CRS.EPSG3857,{code:"EPSG:3395",projection:proj,transformation:new L.Transformation(sc,0.5,-sc,0.5)});
+ return yCRS}
 function pin(c,l){return '<div class="pin '+c+'">'+l+'</div>'}
 function pop(s){return '<div class="pk">'+(s.k==="metro"?"переезд на метро":s.g==="must"?"обязательная точка":s.g==="wish"?"из списка":"бонус по пути")+'</div><div class="pt">'+(s.k==="metro"?"🚇 ":s.id+". ")+esc(s.n)+'</div><div class="ptm">'+s.time+" · "+s.dur+'</div><div>'+esc(first(s.b))+'</div>'+(s.tg?'<div class="ptm" style="color:#ff8a3d;margin-top:6px">🍊 мандариновые весы рядом</div>':'')+(s.dc?'<div class="ptm" style="color:#ffc247;margin-top:6px">✦ новогодние декорации и витрины</div>':'')+(mob()?'<button class="pl" type="button" data-detail="'+s.id+'">Подробнее →</button>':'<a class="pl" href="#stop-'+s.id+'">Подробнее в путевом листе →</a>')}
-function mount(i){if(!map)return;if(tiles){map.removeLayer(tiles);tiles=null}var p=PROV[i],err=0,ok=0,done=false,o={maxZoom:19,maxNativeZoom:p.mx,attribution:p.at,crossOrigin:true,updateWhenIdle:true,keepBuffer:1};if(p.s)o.subdomains=p.s;tiles=L.tileLayer(p.u,o);tiles.on("tileload",function(){ok++;if(dead){dead=false;stats()}});tiles.on("tileerror",function(){err++;if(done||err<6||ok>0)return;done=true;if(i+1<PROV.length)mount(i+1);else{dead=true;stats();setMode("schema");toast("Тайлы недоступны — включена схема")}});tiles.addTo(map)}
+function mount(i){if(!map)return;if(tiles){map.removeLayer(tiles);tiles=null}
+ var list=provs();if(i>=list.length){dead=true;stats();setMode("schema");toast((S.provider==="yandex"?"Тайлы Яндекса":"Тайлы карты")+" недоступны — включена схема");return}
+ var p=list[i],err=0,ok=0,done=false,o={maxZoom:19,maxNativeZoom:p.mx,attribution:p.at,crossOrigin:true,updateWhenIdle:true,keepBuffer:1};
+ if(p.s)o.subdomains=p.s;
+ tiles=L.tileLayer(p.u,o);
+ tiles.on("tileload",function(){ok++;if(dead){dead=false;stats()}});
+ tiles.on("tileerror",function(){err++;if(done||err<6||ok>0)return;done=true;mount(i+1)});
+ tiles.addTo(map)}
 function retry(){if(!map){ensureMap();return}dead=false;stats();mount(0);setMode("map");toast("Пробую загрузить тайлы заново…")}
 function syncMarks(){if(!map||!kB)return;var z=map.getZoom(),b=S.marks&&z>=15,c=S.marks&&z>=17,d=S.decor&&z>=14;
 if(b){if(!map.hasLayer(kB))kB.addTo(map)}else if(map.hasLayer(kB))map.removeLayer(kB);
@@ -1500,13 +1538,19 @@ STOPS.forEach(function(s){var m=mk[s.key],sig=kind(s)+"|"+(K.seen[s.id]?1:0)+"|"
  m.bindPopup(pop(s),{maxWidth:290})});
 }
 function mkOf(id){var s=byId[id];return s?mk[s.key]:null}
-function initMap(){if(map||typeof L==="undefined"||!PTS.length)return !!map;
-try{map=L.map("map",{zoomControl:false,attributionControl:false,doubleClickZoom:false,scrollWheelZoom:true,zoomAnimation:!RM,fadeAnimation:!RM,markerZoomAnimation:!RM});
+function dropMap(){if(map){try{map.remove()}catch(e){}}
+ map=null;tiles=null;line=null;glow=null;progL=null;altL=null;altG=null;rideG=null;fG=null;mG=null;kA=null;kB=null;kC=null;kD=null;wk=null;gm=null;gc=null;kl=null;ks=null;foundM=null;mk={};fmk={};pinOn=null;pinPending=0;mapProvider=null;dead=false}
+function initMap(){
+ if(map&&mapProvider===S.provider)return true;
+ if(map)dropMap();
+ if(typeof L==="undefined"||!PTS.length)return false;
+try{mapProvider=S.provider;S.fit=false;
+map=L.map("map",{crs:S.provider==="yandex"?yandexCRS():L.CRS.EPSG3857,zoomControl:false,attributionControl:false,doubleClickZoom:false,scrollWheelZoom:true,zoomAnimation:!RM,fadeAnimation:!RM,markerZoomAnimation:!RM});
 glow=L.polyline(PTS,{color:"#ffc247",weight:12,opacity:.2,interactive:false,smoothFactor:2}).addTo(map);
 line=L.polyline(PTS,{color:"#c22736",weight:4.5,opacity:.95,interactive:false,smoothFactor:1.6}).addTo(map);
 progL=L.polyline([],{color:"#e09a1f",weight:6,opacity:.95,interactive:false,smoothFactor:2}).addTo(map);
 rideG=L.layerGroup().addTo(map);altL=L.polyline(ALT,{color:"#1a6ea8",weight:3,opacity:.9,dashArray:"8 10",interactive:false,smoothFactor:2});altG=L.layerGroup();
-fG=L.layerGroup();mG=L.layerGroup();kA=L.layerGroup();kB=L.layerGroup();kC=L.layerGroup();kD=L.layerGroup();mk={};fmk={};pinOn=null;
+fG=L.layerGroup();mG=L.layerGroup();kA=L.layerGroup();kB=L.layerGroup();kC=L.layerGroup();kD=L.layerGroup();
 MARKS.forEach(function(m){var isD=isDecor(m),c="mk"+(m.g==="★"?" st":"")+(m.tg?" tg":"")+(m.dc?" dc":"")+(m.ps?" ps":"")+(m.ap?" ap":"")+(m.l>=3&&!isD?" dp":""),sz=(m.l>=3&&!isD)?20:22;
  var x=L.marker(m.ll,{icon:L.divIcon({className:"pinw",html:pin(c,m.g),iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]}),title:m.n,keyboard:false});
  x.bindPopup('<div class="pk">'+(m.ps?"рождественская почта":m.dc?"новогодние декорации":m.tg?"мандариновые весы":"ориентир")+'</div><div class="pt">'+esc(m.n)+'</div><div>'+esc(m.d)+'</div>');
@@ -1518,22 +1562,27 @@ if(S.food)fG.addTo(map);if(S.metro)mG.addTo(map);if(S.marks)kA.addTo(map);if(S.a
 wk=L.marker(PTS[0],{icon:L.divIcon({className:"pinw",html:'<div class="walk"></div>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false,keyboard:false,zIndexOffset:2e3}).addTo(map);
 map.fitBounds(L.latLngBounds(PTS).pad(.06));map.on("dragstart zoomstart",function(){S.touch=Date.now()});map.on("zoomend",function(){syncMarks();updScale()});map.on("moveend",updScale);syncMarks();
 $("map").classList.toggle("night",S.theme==="night");mount(0);
-$("map").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-detail]"):null;if(b){map.closePopup();openSheet("detail",+b.getAttribute("data-detail"))}});
-mapRoute();tourVis(0);setAct(S.act);drawGeo();paintK();updScale();if(found&&S.mode==="map")showFoundMap();return true}
-catch(e){try{if(map)map.remove()}catch(x){}map=null;return false}}
+mapRoute();tourVis(0);setAct(S.act);drawGeo();paintK();updScale();syncViewUI();if(found&&S.mode==="map")showFoundMap();return true}
+catch(e){dropMap();return false}}
 function ensureL(cb){if(typeof L!=="undefined"){cb(true);return}if(loading){setTimeout(function(){ensureL(cb)},400);return}loading=true;var s=D.createElement("script");s.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";s.onload=function(){loading=false;cb(typeof L!=="undefined")};s.onerror=function(){loading=false;cb(false)};D.head.appendChild(s)}
-function ensureMap(cb){if(map){if(cb)cb(true);return}
+function ensureMap(cb){if(map&&mapProvider===S.provider){if(cb)cb(true);return}
  ensureL(function(ok){if(!ok){toast("Библиотека карты недоступна — работает схема");if(cb)cb(false);return}
   if(initMap()){setMode("map");if(cb)cb(true)}else{if(cb)cb(false)}})}
 function mapRoute(){if(!map)return;glow.setLatLngs(PTS);line.setLatLngs(PTS);progL.setLatLngs([]);if(wk)wk.setLatLng(PTS[0]);buildMk();rideG.clearLayers();rides.forEach(function(r){L.polyline(r.p,{color:"#7b3d90",weight:5,opacity:.95,dashArray:"10 9",interactive:false,smoothFactor:2}).bindPopup('<div class="pk">переезд на метро</div><div class="pt">🚇 Арбатская → Смоленская</div><div>'+esc(r.no)+'</div>').addTo(rideG)});prev=0;setAct(S.act);drawGeo();if(kl){map.removeLayer(kl);kl=null}if(ks){map.removeLayer(ks);ks=null}paintK();if(found&&S.mode==="map")showFoundMap();map.fitBounds(L.latLngBounds(PTS).pad(.06));updScale()}
 function canFly(){return map&&S.mode==="map"&&(!mob()||mapOn)}
-function setMode(m){if(m==="map"&&!map){ensureMap(function(ok){if(ok)toast("Карта OpenStreetMap загружена")});return}
-S.mode=m;pr("mbMap",m==="map");pr("mbSch",m==="schema");
+function setMode(m){if(m==="map"&&(!map||mapProvider!==S.provider)){ensureMap();return}
+S.mode=m;syncViewUI();
 $("map").style.visibility=m==="map"?"visible":"hidden";$("schema").hidden=m!=="schema";
 var stg=$("stage");if(stg){stg.classList.toggle("ismap",m==="map");stg.classList.toggle("issch",m==="schema")}
 $("shint").classList.toggle("on",m==="schema");
 if(m==="map"){clearFoundMap();setTimeout(function(){if(map){map.invalidateSize();updScale()}},80)}
 if(m==="schema"&&dirty)renderSch();applyFound();updScale();if(sheet==="search")renderSearch();if(sheet==="set")renderSet()}
+function setView(v){
+ if(v==="schema"){setMode("schema");return}
+ if(S.provider!==v){S.provider=v;st("provider",v)}
+ if(S.mode!=="map"){setMode("map");return}
+ if(mapProvider!==v){ensureMap(function(ok){if(ok)toast(v==="yandex"?"Яндекс карты":"Карта OSM")});return}
+ syncViewUI()}
 function setTheme(t){S.theme=t;st("theme",t);pr("segN",t==="night");pr("segD",t==="day");$("map").classList.toggle("night",t==="night");dirty=true;renderSchSoon();if(sheet==="set")renderSet()}
 function renderSchSoon(){if(S.mode!=="schema"||schPending)return;if(mob()&&!mapOn)return;schPending=true;requestAnimationFrame(function(){schPending=false;if(S.mode==="schema"&&!D.hidden&&(dirty||dens!==lvl()))renderSch()})}
 function setFood(v){S.food=v;if(map){v?fG.addTo(map):map.removeLayer(fG)}dirty=true;renderSchSoon()}
@@ -1735,14 +1784,32 @@ if(K.pts.length>1)s.push('<path d="'+path(K.pts.map(function(q){return[q.lat,q.l
 MARKS.filter(function(m){return m.tg||m.ps}).forEach(function(m){var q=P(m.ll);s.push('<circle cx="'+q[0]+'" cy="'+q[1]+'" r="7" fill="'+(m.ps?p.rt:p.tg)+'"/><text x="'+q[0]+'" y="'+(q[1]+3.5)+'" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">'+(m.ps?"✉":"🍊")+'</text>')});
 STOPS.forEach(function(t){var q=P(t.ll);s.push('<circle cx="'+q[0]+'" cy="'+q[1]+'" r="13" fill="'+(t.k==="terminal"?"#1d9a68":t.k==="metro"?p.me:p.rt)+'" stroke="#fff" stroke-width="2"/><text x="'+q[0]+'" y="'+(q[1]+5)+'" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">'+(t.k==="metro"?"M":t.id)+'</text>')});
 s.push('</svg>');return s.join("")}
-function printSheet(){var fin=byKey(finKey()),R=ROUTES[S.route];
+function printHead(title){var R=ROUTES[S.route],d=new Date(),ds=p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear();
+return '<div class="ph2"><div><h1>'+esc(title)+'</h1><p>'+tripDateFull()+' (выходной) · '+esc(R.name)+' · Рязань → Котельники (P+R) → центр → обратно · лист составлен '+ds+'</p></div><div class="pb"><b>'+T(START)+'–'+T(FIN)+'</b>прогулка '+dur(routeDur())+'<br>пешком ≈'+km(wDist)+' км · '+STOPS.length+' точек</div></div>'}
+function printFoot(){return '<div class="pf2"><span><b>Данные:</b> © участники OpenStreetMap, © Яндекс; пеший профиль OSRM. '+(src==="osm"?"Трек построен по тротуарам и переходам.":"Использован офлайн-план по улицам.")+'</span><span><b>Проверяйте:</b> mos.ru · parking.mos.ru · gum.ru. Площадки фестиваля, оформление и цены меняются по сезонам.</span></div>'}
+function printSheetA4(){var fin=byKey(finKey());
 var rows=STOPS.map(function(s,i){var l=i<LS.length?LS[i]:null,L=i<LEGS.length?LEGS[i]:null,cls=(s.k==="metro"?"mm ":"")+(s.k==="terminal"?"en":"");
 return '<tr class="'+cls+'"><td class="pn2">'+(s.k==="metro"?"M":s.id)+'</td><td class="pt2">'+s.time+'</td><td class="pnm">'+esc(s.s)+(s.tg?" 🍊":s.dc?" ✦":"")+(K.seen[s.id]?" ✓":"")+'<small>'+esc(s.see[0]||"")+'</small></td><td class="pd2">'+(s.w?s.w+"м":"—")+'</td><td class="pl2">'+(l?(l.mode==="metro"?"🚇 ":"🚶 ")+l.min+"м · "+dist(l.w)+(L&&L.c?" · "+L.c+" пер.":""):"—")+'</td></tr>'}).join("");
 var fp=FOOD.map(function(f,i){return '<li><i>'+(i+1)+'</i><span><b>'+esc(f.n)+'</b> — '+esc(f.w)+' <em>· '+f.tl+' · '+f.p+'</em></span></li>'}).join("");
-var d=new Date(),ds=p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear();
 var note=S.route==="alt"?"Альтернативный: без Арбата, Камергерский и Никольская — полноценные остановки; обратно с «Китай-города» без пересадок.":S.route==="short"?"Арбат — с востока на запад, меньше половины улицы, с возвратом к «Арбатской»; переездов на метро нет.":(S.plan==="a"?"Обратно: с «Пушкинской» 11 остановок без пересадок; в середине — переезд Арбатская→Смоленская.":"Обратно: Смоленская→Курская, Кольцевая→Таганская, 7-я линия до конечной.");
-hm("print",'<div class="ph2"><div><h1>Новогодняя Москва пешком</h1><p>'+tripDateFull()+' (выходной) · '+esc(R.name)+' · Рязань → Котельники (P+R) → центр → обратно · лист составлен '+ds+'</p></div><div class="pb"><b>'+T(START)+'–'+T(FIN)+'</b>прогулка '+dur(routeDur())+'<br>пешком ≈'+km(wDist)+' км · '+STOPS.length+' точек</div></div><div class="pg"><div class="pmn"><h2 class="phh">Путевой лист · время округлено вверх до 10 минут</h2><table class="ptb"><thead><tr><th class="pn2">№</th><th class="pt2">Время</th><th>Точка / что смотреть</th><th class="pd2">Стоянка</th><th class="pl2">Далее</th></tr></thead><tbody>'+rows+'</tbody></table><h2 class="phh">Схема маршрута'+(K.pts.length>1?" и пройденный путь":"")+'</h2>'+miniSVG()+'</div><div class="psd"><h2 class="phh">Дорога по часам</h2><div class="pbx pch">🚗 Рязань&nbsp;&nbsp;'+T(rDep())+'<br>🅿️ Котельники&nbsp;&nbsp;'+T(pArr())+'<br>🚇 метро&nbsp;&nbsp;≈'+there()+' мин<br>🚶 '+esc(R.from)+'&nbsp;&nbsp;'+T(START)+'<br>🏁 '+esc(fin?fin.s.replace("Финиш · ",""):"финиш")+'&nbsp;&nbsp;'+T(FIN)+'<br>🚇 метро&nbsp;&nbsp;≈'+backMin()+' мин<br>🅿️ Котельники&nbsp;&nbsp;'+T(pRet())+'<br>🏁 Рязань&nbsp;&nbsp;'+T(rRet())+'</div><div class="pbx">За рулём <b>'+durS(DRV)+'</b> в одну сторону (~'+CKM+' км по М5). Запас на парковку <b>'+BUF+' мин</b>. Весь день <b>'+dur(rRet()-rDep())+'</b>. Рассвет ~08:58, закат ~16:05.<br>'+esc(note)+'</div><h2 class="phh">Где поесть · все '+FOOD.length+' адресов</h2><ul class="pls">'+fp+'</ul><div class="pbx"><b>✦ Декорации:</b> Тверская площадь · Камергерский переулок · Кузнецкий мост · витрины ЦУМа · ресторан Bolshoi («Метрополь», Театральный пр., 2). <b>✉ Рождественская почта Деду Морозу</b> — фестивальный домик на Тверской. Рестораны «Московский экспресс», Edomo, «Аист», Share — адреса уточняйте.</div><div class="pbx"><b>🚻 Туалеты:</b> ГУМ — 3-й этаж у «Столовой № 57»; ЦУМ — 5-й этаж у «Граблей»; ТЦ «Охотный ряд» — фудкорт; «Зарядье» — стеклянная кора и подземный уровень; ярмарка — биотуалеты на Тверской и Манежной.</div></div></div><div class="pf2"><span><b>Данные:</b> © участники OpenStreetMap; пеший профиль OSRM. '+(src==="osm"?"Трек построен по тротуарам и переходам.":"Использован офлайн-план по улицам.")+'</span><span><b>Проверяйте:</b> mos.ru · parking.mos.ru · gum.ru. Площадки фестиваля, оформление и цены меняются по сезонам.</span></div>')}
-function printA4(){printSheet();toast("Лист A4 готов — открывается окно печати");setTimeout(function(){window.print()},250)}
+hm("print",printHead("Новогодняя Москва пешком")+'<div class="pg"><div class="pmn"><h2 class="phh">Путевой лист · время округлено вверх до 10 минут</h2><table class="ptb"><thead><tr><th class="pn2">№</th><th class="pt2">Время</th><th>Точка / что смотреть</th><th class="pd2">Стоянка</th><th class="pl2">Далее</th></tr></thead><tbody>'+rows+'</tbody></table><h2 class="phh">Схема маршрута'+(K.pts.length>1?" и пройденный путь":"")+'</h2>'+miniSVG()+'</div><div class="psd"><h2 class="phh">Дорога по часам</h2><div class="pbx pch">🚗 Рязань&nbsp;&nbsp;'+T(rDep())+'<br>🅿️ Котельники&nbsp;&nbsp;'+T(pArr())+'<br>🚇 метро&nbsp;&nbsp;≈'+there()+' мин<br>🚶 '+esc(ROUTES[S.route].from)+'&nbsp;&nbsp;'+T(START)+'<br>🏁 '+esc(fin?fin.s.replace("Финиш · ",""):"финиш")+'&nbsp;&nbsp;'+T(FIN)+'<br>🚇 метро&nbsp;&nbsp;≈'+backMin()+' мин<br>🅿️ Котельники&nbsp;&nbsp;'+T(pRet())+'<br>🏁 Рязань&nbsp;&nbsp;'+T(rRet())+'</div><div class="pbx">За рулём <b>'+durS(DRV)+'</b> в одну сторону (~'+CKM+' км по М5). Запас на парковку <b>'+BUF+' мин</b>. Весь день <b>'+dur(rRet()-rDep())+'</b>. Рассвет ~08:58, закат ~16:05.<br>'+esc(note)+'</div><h2 class="phh">Где поесть · все '+FOOD.length+' адресов</h2><ul class="pls">'+fp+'</ul><div class="pbx"><b>✦ Декорации:</b> Тверская площадь · Камергерский переулок · Кузнецкий мост · витрины ЦУМа · ресторан Bolshoi («Метрополь», Театральный пр., 2). <b>✉ Рождественская почта Деду Морозу</b> — фестивальный домик на Тверской. Рестораны «Московский экспресс», Edomo, «Аист», Share — адреса уточняйте.</div><div class="pbx"><b>🚻 Туалеты:</b> ГУМ — 3-й этаж у «Столовой № 57»; ЦУМ — 5-й этаж у «Граблей»; ТЦ «Охотный ряд» — фудкорт; «Зарядье» — стеклянная кора и подземный уровень; ярмарка — биотуалеты на Тверской и Манежной.</div></div></div>'+printFoot())}
+function printGuide(){
+var blocks=STOPS.map(function(s,i){
+ var l=i<LS.length?LS[i]:null,L=i<LEGS.length?LEGS[i]:null;
+ var tag=s.k==="metro"?"переезд на метро":s.g==="must"?"обязательно":s.g==="wish"?"из списка":"бонусом";
+ var fs=(s.f||[]).map(food).filter(Boolean).map(function(f){return f.n+" ("+f.p+")"}).join(" · ");
+ return '<section class="gds"><div class="gdh2"><span class="gdn">'+(s.k==="metro"?"M":s.id)+'. '+esc(s.n)+'</span><span class="gdt">'+s.time+' · '+s.dur+' · '+esc(tag)+(s.tg?" · 🍊":"")+(s.dc?" · ✦":"")+'</span></div>'+
+ '<p class="gdb">'+esc(s.b)+'</p>'+
+ '<ul class="gdl">'+s.see.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+ '<p class="gdtip"><b>Совет:</b> '+esc(s.tip)+'</p>'+
+ (fs?'<p class="gdf"><b>Поесть рядом:</b> '+esc(fs)+'</p>':'')+
+ (l?'<p class="gdleg"><b>Дальше:</b> '+(l.mode==="metro"?"метро":"пешком")+' '+l.min+' мин · '+dist(l.w)+' — '+esc(L.no)+(L.c?' · переходов: '+L.c:'')+'</p>':'')+
+ '</section>'}).join("");
+hm("print",printHead("Точки маршрута с описанием")+
+ '<div class="gdsum"><b>'+esc(ROUTES[S.route].name)+'</b> · '+STOPS.length+' точек · пешком ≈'+km(wDist)+' км · ходьба '+dur(wMin)+' · остановки '+dur(dMin)+(tMin?' · переезд '+dur(tMin):'')+'<br>Старт '+T(START)+' у '+esc(ROUTES[S.route].from)+' · финиш '+T(FIN)+' · у машины '+T(pRet())+' · в Рязани '+T(rRet())+'<br>Все длительности округлены вверх до 10 минут. ✦ — новогодние декорации и витрины, 🍊 — мандариновые весы.</div>'+
+ blocks+printFoot())}
+function printSheet(){if(printMode==="guide")printGuide();else printSheetA4()}
+function printA4(mode){printMode=mode==="guide"?"guide":"sheet";printSheet();toast(printMode==="guide"?"Список точек с описанием готов — открывается окно печати":"Лист A4 готов — открывается окно печати");setTimeout(function(){window.print()},250)}
 function gpxPlan(){var w=STOPS.map(function(s){return '<wpt lat="'+s.ll[0]+'" lon="'+s.ll[1]+'"><name>'+esc(s.id+". "+s.n)+'</name><desc>'+esc(s.time+" · "+s.tip)+'</desc></wpt>'}).join("")+FOOD.map(function(f){return '<wpt lat="'+f.ll[0]+'" lon="'+f.ll[1]+'"><name>'+esc("Еда: "+f.n)+'</name><desc>'+esc(f.w+" · "+f.p)+'</desc></wpt>'}).join("")+MARKS.map(function(m){return '<wpt lat="'+m.ll[0]+'" lon="'+m.ll[1]+'"><name>'+esc((m.ps?"Почта: ":m.dc?"Декорации: ":m.tg?"Весы: ":"Ориентир: ")+m.n)+'</name><desc>'+esc(m.d)+'</desc></wpt>'}).join("");
 var t='<trk><name>'+esc(ROUTES[S.route].name)+' ('+(src==="osm"?"OSM foot":"офлайн-план")+')</name><trkseg>'+PTS.map(function(p){return '<trkpt lat="'+p[0].toFixed(6)+'" lon="'+p[1].toFixed(6)+'"></trkpt>'}).join("")+'</trkseg></trk>';
 if(S.alt)t+='<trk><name>Ветка Б: Патриарший мост и ХХС</name><trkseg>'+ALT.map(function(p){return '<trkpt lat="'+p[0]+'" lon="'+p[1]+'"></trkpt>'}).join("")+'</trkseg></trk>';
@@ -1754,8 +1821,8 @@ var w=Object.keys(K.seen).map(function(id){var s=byId[id];return s?'<wpt lat="'+
 dl("moskva-track.gpx",'<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Moscow Walk" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>Пройденный путь · '+esc(ROUTES[S.route].name)+'</name><desc>Пройдено '+km(K.dist)+' км за '+clock(K.ms)+'. План покрыт на '+Math.round(c.p*100)+'%, точек '+c.seen+'/'+STOPS.length+'.</desc></metadata>'+w+'<trk><name>Пройденный путь</name><trkseg>'+seg+'</trkseg></trk></gpx>',"application/gpx+xml");toast("GPX трека сохранён: "+K.pts.length+" точек")}
 function expSVG(){var keep=S.mode;if(keep!=="schema"){S.mode="schema"}renderSch();if(keep!=="schema")S.mode=keep;var n=$("schema").querySelector("svg");if(!n)return;var c=n.cloneNode(true);c.setAttribute("width","1000");c.setAttribute("height","900");dl("moskva-shema-"+S.route+".svg",'<?xml version="1.0" encoding="UTF-8"?>'+c.outerHTML,"image/svg+xml");toast("Схема сохранена в текущем масштабе")}
 function planText(){var fin=byKey(finKey()),R=ROUTES[S.route];var L=["НОВОГОДНЯЯ МОСКВА ПЕШКОМ · "+tripDateFull()+" (выходной)","Вариант маршрута: "+R.name+" · обратная дорога: "+(S.route==="alt"?"Китай-город → Котельники, без пересадок":S.route==="short"?"Арбатская → Курская → Таганская → Котельники":(S.plan==="a"?"без пересадок (финиш Пушкинская)":"классика (финиш Смоленская)")),"Все длительности округлены вверх до 10 минут.","🚗 Выезд из Рязани: "+T(rDep())+" (за рулём "+durS(DRV)+", запас "+BUF+" мин)","🅿️ Парковка: "+T(pArr()),"🚇 Туда ≈"+there()+" мин → "+R.from,"","ПЕШКОМ "+T(START)+"–"+T(FIN)+" · "+dur(routeDur())+" · ≈"+km(wDist)+" км · "+STOPS.length+" точек",""];
-STOPS.forEach(function(s,i){L.push(s.time+" — "+s.n+(s.tg?" 🍊 весы":"")+(s.dc?" ✦ декорации":"")+(K.seen[s.id]?" ✓ "+K.seen[s.id]:""));if(i<LS.length){var l=LS[i];L.push("   ↳ "+(l.mode==="metro"?"метро ":"пешком ")+l.min+" мин · "+dist(l.w)+" — "+LEGS[i].no)}});
-L.push("","🚇 Обратно ≈"+backMin()+" мин, пересадок: "+(S.route==="alt"?0:S.route==="short"?2:(S.plan==="a"?0:2))+". 🅿️ У машины "+T(pRet())+". 🏁 В Рязани "+T(rRet())+".");
+STOPS.forEach(function(s,i){L.push(s.time+" — "+s.n+(s.tg?" 🍊 весы":"")+(s.dc?" ✦ декорации":"")+(K.seen[s.id]?" ✓ "+K.seen[s.id]:""));L.push("   "+s.b);s.see.forEach(function(x){L.push("   ✦ "+x)});L.push("   Совет: "+s.tip);if(i<LS.length){var l=LS[i];L.push("   ↳ "+(l.mode==="metro"?"метро ":"пешком ")+l.min+" мин · "+dist(l.w)+" — "+LEGS[i].no)}L.push("")});
+L.push("🚇 Обратно ≈"+backMin()+" мин, пересадок: "+(S.route==="alt"?0:S.route==="short"?2:(S.plan==="a"?0:2))+". 🅿️ У машины "+T(pRet())+". 🏁 В Рязани "+T(rRet())+".");
 if(R.target)L.push("Цель экспресса 4–5 ч: "+(targetOk()?"попадаем":"вне цели")+".");
 if(S.route==="alt"){var diff=planDur("short")-planDur("alt");L.push("Альтернативный: без Арбата; по офлайн-плану "+(diff>0?"короче Экспресса на "+dur(diff):"сопоставим с Экспрессом")+".")}
 if(K.pts.length>1){var c=cmpK();L.push("","ТРЕК: "+km(K.dist)+" км за "+clock(K.ms)+", план "+Math.round(c.p*100)+"%, точек "+c.seen+"/"+STOPS.length+". "+c.pace+".")}
@@ -1873,6 +1940,7 @@ D.addEventListener("click",function(e){
 dropInit("rd","rb","rl",function(v){setRoute(v)});
 on("snowBtn","click",function(){setSnow(!S.snow);toast(S.snow?"Снег включён ❄":"Снег выключен")});
 on("reloadBtn","click",function(){var b=$("reloadBtn");if(b)b.classList.add("busy");toast("Перезагружаю страницу…");saveK();setTimeout(function(){try{location.reload()}catch(e){location.href=location.href}},220)});
+on("viewSel","change",function(){setView(this.value)});
 on("lgdT","click",function(){setLgd(!S.lgd)});
 on("planA","click",function(){setPlan("a")});on("planB","click",function(){setPlan("b")});
 on("driveM","click",function(){DRV=cl(DRV-10,120,330);st("drive",DRV);stats()});on("driveP","click",function(){DRV=cl(DRV+10,120,330);st("drive",DRV);stats()});
@@ -1911,7 +1979,6 @@ var pv=t.closest("[data-prev]");if(pv&&!pv.disabled){renderDetail(+pv.getAttribu
 var nx=t.closest("[data-next]");if(nx&&!nx.disabled){renderDetail(+nx.getAttribute("data-next"));return}
 if(t.closest("[data-toc-all]")){sheet="toc";renderToc();$("shBody").scrollTop=0;return}
 var jp=t.closest("[data-jump]");if(jp){var i=+jp.getAttribute("data-jump");closeSheet();showFood(i);var c=$("food-"+i);if(c){c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1600)}return}
-var md=t.closest("[data-mode]");if(md){setMode(md.getAttribute("data-mode"));renderSet();return}
 var th=t.closest("[data-theme]");if(th){setTheme(th.getAttribute("data-theme"));return}
 if(t.closest("[data-lgd]")){setLgd(!S.lgd);return}
 if(t.closest("[data-fit]")){fitAll();return}
@@ -1923,8 +1990,8 @@ var ex=t.closest("[data-ex]");if(ex){var b=ex.getAttribute("data-ex");if(b==="gp
 if(t.closest("[data-retry]")){retry();renderSet()}});
 on("shBody","input",function(e){var s=e.target.closest("[data-spd]");if(s){S.spd=+s.value;tx("mSpeedVal",String(s.value).replace(".",",")+"×");return}
 var i=e.target.closest("[data-start]");if(i){var p=i.value.split(":");if(p.length===2)setStart(+p[0]*60+ +p[1],true)}});
-on("shBody","change",function(e){var d=e.target.closest("[data-det]");if(d)setDet(d.value)});
-on("mbMap","click",function(){dead?retry():setMode("map")});on("mbSch","click",function(){setMode("schema")});
+on("shBody","change",function(e){var d=e.target.closest("[data-det]");if(d){setDet(d.value);return}
+var v=e.target.closest("[data-view]");if(v){setView(v.value);renderSet()}});
 on("segN","click",function(){setTheme("night")});on("segD","click",function(){setTheme("day")});
 ["mbGeo","tGeo"].forEach(function(i){on(i,"click",toggleGeo)});
 ["mbCmp","tCmp"].forEach(function(i){on(i,"click",toggleCmp)});
@@ -1948,6 +2015,7 @@ on("shX","click",function(){closeSheet()});
 on("scrim","click",function(){menuOn=false;menu.classList.remove("on");lock();restoreFocus()});
 on("mscrim","click",closeMap);on("sscrim","click",function(){closeSheet()});
 all(".mlinks a").forEach(function(a){a.addEventListener("click",function(){menuOn=false;menu.classList.remove("on");lock()})});
+on("map","click",function(e){var b=e.target.closest?e.target.closest("[data-detail]"):null;if(b){if(map)map.closePopup();openSheet("detail",+b.getAttribute("data-detail"))}});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"){if(anyOpen()){e.preventDefault();closeTop()}return}
 if(e.key==="Tab"&&anyOpen()){var c=topEl();if(!c)return;var f=all('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])',c).filter(function(x){return x.getClientRects().length>0});if(!f.length)return;
 if(e.shiftKey&&D.activeElement===f[0]){e.preventDefault();focusIn(f[f.length-1])}else if(!e.shiftKey&&D.activeElement===f[f.length-1]){e.preventDefault();focusIn(f[0])}}});
@@ -1964,7 +2032,8 @@ var g=e.target.closest("[data-sid]");if(g){var id=+g.getAttribute("data-sid");if
 var m=e.target.closest("[data-mark]");if(m){var n=m.getAttribute("data-mark"),x=MARKS.filter(function(q){return q.n===n})[0];if(x)toast(x.g+" "+x.n+" — "+x.d);return}
 var f=e.target.closest("[data-food]");if(f){var i=+f.getAttribute("data-food");if(anyOpen())closeSheet();showFood(i);var c=$("food-"+i);if(c){c.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1600)}}})}
 on("dlGpx","click",expPlan);on("dlTrack","click",expTrack);on("dlSvg","click",expSVG);on("dlCopy","click",copyPlan);
-on("dlPrint","click",printA4);window.addEventListener("beforeprint",printSheet);
+on("dlPrint","click",function(){printA4("sheet")});on("dlGuide","click",function(){printA4("guide")});
+window.addEventListener("beforeprint",printSheet);
 on("rebuild","click",function(){route(true)});on("tilesBtn","click",retry);
 on("packGet","click",function(){if(busy||!swOK())return;var k=$("packSize").value,t=count(k);if(t>3e3&&!confirm("Детальный пакет — около "+t+" тайлов (~35 МБ). Скачивать?"))return;busy=true;this.disabled=true;this.textContent="…";$("oprog").hidden=false;$("obar").style.width="0%";tx("otext","0 / "+t);send({type:"CACHE_PACK",kind:k,bbox:PB,zooms:PZ[k]});toast("Скачиваю офлайн-пакет: "+t+" тайлов")});
 on("packCheck","click",function(){if(busy||!swOK())return;busy=true;this.disabled=true;this.textContent="…";var k=$("packSize").value;send({type:"VERIFY_PACK",bbox:PB,zooms:PZ[k]})});
@@ -1993,7 +2062,7 @@ try{pr("planA",S.plan==="a");pr("planB",S.plan==="b");renderFood();renderTL();re
 try{wire()}catch(e){diag("Обработчики: "+e.message)}
 try{sizeSnow();setLgd(mob()?false:S.lgd);setTheme(S.theme);setSnow(S.snow)}catch(e){}
 try{if(typeof L!=="undefined"&&initMap()){setMode("map")}else{setMode("schema");ensureL(function(ok){if(ok&&initMap()){setMode("map")}})}}catch(e){try{setMode("schema")}catch(x){}}
-try{prev=0;setAct(1);tourVis(0);playUI();syncStart();measure();kick();paintGeo();paintHead();paintKBadge();syncRouteUI();updScale();if(K.pts.length>1){paintK();tickK()}packUI();initSW();netUI()}catch(e){}
+try{prev=0;setAct(1);tourVis(0);playUI();syncStart();syncViewUI();measure();kick();paintGeo();paintHead();paintKBadge();syncRouteUI();updScale();if(K.pts.length>1){paintK();tickK()}packUI();initSW();netUI()}catch(e){}
 try{cdStart()}catch(e){}
 if(!RM)D.documentElement.classList.add("anim");
 setTimeout(function(){revealAll();measure();updScale()},80);
