@@ -1,5 +1,5 @@
 /* Service Worker: оболочка, манифест, библиотеки, шрифты и офлайн-пакет тайлов OSM. */
-const V = 'mw-19';
+const V = 'mw-20';
 const APP = V + '-app', TILE = V + '-tiles', META = V + '-meta';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 const CDN = [
